@@ -1,0 +1,5 @@
+# seo_kit.py
+User-agent: *
+Allow: /
+
+Sitemap: https://opportunitycard-ten-years-on.netlify.app/sitemap.xml

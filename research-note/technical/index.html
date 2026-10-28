@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpportunityCard technical appendix</title>
+<meta name="description" content="Technical appendix on income-verified discounts: model, literature, empirical designs, and open questions.">
+<style>
+  :root {
+    --bg:#fafaf7; --ink:#202925; --muted:#59675f; --accent:#17654e; --secondary:#8a4a2c;
+    --rule:#d5ddd7; --note:#eef3ef; --surface:#fff; --code:#f1f3f0;
+    --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme:dark) {
+    :root { --bg:#141d19; --ink:#e6ebe7; --muted:#abb8b0; --accent:#82c9ad; --secondary:#e2a07e; --rule:#314139; --note:#1c2822; --surface:#18221e; --code:#202b26; }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:1.02rem/1.65 var(--serif); }
+  a { color:var(--accent); text-decoration-thickness:1px; text-underline-offset:3px; }
+  a:hover { text-decoration-thickness:2px; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:2px; }
+  .skip { position:absolute; left:-9999px; top:.5rem; z-index:10; padding:.6rem .8rem; background:var(--surface); font-family:var(--sans); }
+  .skip:focus { left:.5rem; }
+  main { max-width:53rem; margin:0 auto; padding:2.4rem 1.25rem 5rem; }
+  .project-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1rem; margin:0 0 3rem; padding-bottom:.8rem; border-bottom:1px solid var(--rule); font:600 .8rem/1.4 var(--sans); }
+  .project-nav span { color:var(--muted); }
+  .eyebrow { margin:0 0 .8rem; color:var(--accent); font:700 .72rem/1.4 var(--sans); letter-spacing:.1em; text-transform:uppercase; }
+  h1 { max-width:20ch; margin:0 0 .7rem; font-size:clamp(2.15rem,7vw,3.2rem); line-height:1.07; text-wrap:balance; }
+  .standfirst { max-width:45rem; margin:0 0 1.25rem; color:var(--muted); font-size:1.2rem; line-height:1.5; }
+  .annotation-signpost { margin:0 0 2.4rem; padding:.9rem 1rem; border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--note); color:var(--muted); font-size:.95rem; }
+  .annotation-signpost strong { color:var(--ink); }
+  h2 { margin:3.4rem 0 .9rem; font-size:1.55rem; line-height:1.2; text-wrap:balance; }
+  h2::before { content:""; display:block; width:2.4rem; margin-bottom:.9rem; border-top:2px solid var(--accent); }
+  h3 { margin:2.1rem 0 .6rem; font-size:1.15rem; line-height:1.3; }
+  h4 { margin:1.3rem 0 .4rem; font:700 .95rem/1.4 var(--sans); }
+  p { margin:0 0 1.05rem; }
+  ul, ol { margin:0 0 1.1rem; padding-left:1.35rem; }
+  li { margin-bottom:.55rem; }
+  code { padding:.08rem .25rem; background:var(--code); font:.88em/1.4 var(--mono); }
+  .contents { margin:1.8rem 0 2.8rem; padding:1rem 1.1rem; border-top:3px solid var(--accent); border-bottom:1px solid var(--rule); background:var(--surface); }
+  .contents strong { display:block; margin-bottom:.45rem; font-family:var(--sans); }
+  .contents a { display:inline-block; margin:.15rem 1rem .15rem 0; font:600 .84rem/1.4 var(--sans); }
+  .scope { padding:1rem 1.1rem; border-left:3px solid var(--secondary); background:var(--note); }
+  .scope p:last-child { margin-bottom:0; }
+  .equations { overflow-x:auto; margin:1rem 0 1.4rem; padding:1rem 1.1rem; border:1px solid var(--rule); background:var(--surface); }
+  .equations p { min-width:31rem; margin:.45rem 0; font: .9rem/1.6 var(--mono); }
+  .finding { margin:1.1rem 0; padding:1rem 1.1rem; border-left:3px solid var(--accent); background:var(--note); }
+  .finding p:last-child { margin-bottom:0; }
+  details { margin:1rem 0 1.3rem; border:1px solid var(--rule); background:var(--surface); }
+  details summary { cursor:pointer; padding:.82rem 2.7rem .82rem 1rem; color:var(--accent); font:700 .86rem/1.4 var(--sans); }
+  details > div { padding:0 1rem 1rem; color:var(--muted); font-size:.94rem; }
+  details p:last-child, details ul:last-child, details ol:last-child { margin-bottom:0; }
+  .design { margin:1.3rem 0 2rem; border-top:1px solid var(--rule); }
+  .design-row { padding:1.15rem 0; border-bottom:1px solid var(--rule); }
+  .design-row h3 { margin:0 0 .65rem; color:var(--ink); }
+  .design-grid { display:grid; grid-template-columns:9.5rem 1fr; gap:.45rem 1rem; }
+  .design-grid dt { color:var(--secondary); font:700 .74rem/1.45 var(--sans); letter-spacing:.05em; text-transform:uppercase; }
+  .design-grid dd { margin:0 0 .35rem; }
+  .literature { list-style:none; padding:0; border-top:1px solid var(--rule); }
+  .literature li { padding:1rem 0; border-bottom:1px solid var(--rule); }
+  .literature cite { display:block; margin-bottom:.2rem; font-style:normal; font-weight:700; }
+  .tag { display:inline-block; margin-left:.35rem; color:var(--secondary); font:700 .68rem/1.3 var(--sans); letter-spacing:.05em; text-transform:uppercase; }
+  .small { color:var(--muted); font-size:.92rem; }
+  footer { margin-top:3.2rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--muted); font-size:.92rem; }
+  @media (max-width:600px) {
+    main { padding-top:1.5rem; }
+    .project-nav { margin-bottom:2.2rem; }
+    .design-grid { grid-template-columns:1fr; gap:.12rem; }
+    .design-grid dd { margin-bottom:.65rem; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+<!-- discoverability tags added by seo_kit.py -->
+<link rel="canonical" href="https://opportunitycard-ten-years-on.netlify.app/technical/">
+<meta property="og:title" content="OpportunityCard technical appendix">
+<meta property="og:description" content="Technical appendix on income-verified discounts: model, literature, empirical designs, and open questions.">
+<meta property="og:url" content="https://opportunitycard-ten-years-on.netlify.app/technical/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<a class="skip" href="#content">Skip to technical appendix</a>
+<main id="content">
+  <nav class="project-nav" aria-label="OpportunityCard pages"><a href="/">OpportunityCard research note</a><a href="/model/">Interactive model</a><span>Technical appendix</span></nav>
+  <p class="eyebrow">Supporting analysis · 10 July 2026</p>
+  <h1>Technical appendix</h1>
+  <p class="standfirst">A model of income-verified discounts, its relation to the recent screening and segmentation literature, and empirical designs that could distinguish the main mechanisms.</p>
+  <div class="annotation-signpost"><strong>Technical comments are especially useful here.</strong> Select a passage, or open the Hypothes.is panel at the right edge, to flag an omitted paper, an incorrect claim, or an identification problem.</div>
+
+  <div class="scope">
+    <p><strong>Status.</strong> This is a research specification, not a completed result. It separates conclusions from the old two-type model, extensions that need to be derived, and empirical designs that first require data-access checks.</p>
+  </div>
+
+  <div class="finding"><p><strong><a href="/model/">Run the model explorer.</a></strong> An interactive quadratic-cost specialization of the overlapping-income-groups mechanism is now available, alongside a fixed-product comparison. Inspect its equations, assumptions and sensitivity; the proposed extensions below remain research questions.</p></div>
+
+  <nav class="contents" aria-label="Appendix contents">
+    <strong>Contents</strong>
+    <a href="#old-model">Original mechanism</a>
+    <a href="#model">Proposed model</a>
+    <a href="#literature">Literature map</a>
+    <a href="#empirics">Empirical designs</a>
+    <a href="#decision">Decision criteria</a>
+  </nav>
+
+  <section id="old-model">
+    <h2>The original mechanism</h2>
+    <p>The archival model combines a public income group with a private valuation. Let income group be <code>y in {P,R}</code> and valuation be <code>theta in {L,H}</code>, with high valuation more common among richer consumers. The firm cannot observe <code>theta</code>, so within each income group it offers a nonlinear price-quality menu.</p>
+    <p>Without income segmentation, the firm uses one menu. As in standard screening models, it distorts the low type's quality downward to reduce the information rent left to the high type. With income segmentation, it offers a menu to each income group. The changed proportion of high types changes the screening distortion within each group.</p>
+    <div class="finding">
+      <p><strong>Result in the two-by-two model.</strong> Segmentation reduces the low-type distortion in the poorer group and increases it in the richer group. It raises information rent for high-valuation poor consumers and lowers it for high-valuation rich consumers. Firm profit rises; consumer, distributional, and total-welfare effects depend on parameters and welfare weights.</p>
+    </div>
+    <p>This is still a useful example. It is no longer enough as a novelty claim. Recent work directly studies screening and segmentation in richer environments. A new paper should begin from that work and state what the income credential and public-policy objective add.</p>
+    <details>
+      <summary>Sketch of the screening logic</summary>
+      <div>
+        <p>For a given segment, the low valuation's incentive constraint is slack while the high valuation's constraint binds. The firm leaves the high type enough rent not to imitate the low type, then lowers the low type's quality because doing so reduces that rent. A segment with a smaller high-to-low ratio puts less weight on rent extraction relative to low-type trade, so its low-type distortion is smaller. An income signal matters here because income predicts valuation without revealing it.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="model">
+    <h2>Proposed model extension</h2>
+    <p>A useful extension would make four features explicit: income is an imperfect signal of valuation; the government has distributional weights; disclosure is voluntary and may be costly; and firms face a discount-only constraint tied to a public standard offer.</p>
+
+    <h3>Environment</h3>
+    <ul>
+      <li>A consumer has income <code>y</code> and private valuation <code>theta</code>, jointly distributed according to <code>F(y, theta)</code>.</li>
+      <li>The government or verifier chooses a credential rule <code>pi(s | y)</code>, where <code>s</code> is a coarse eligibility signal.</li>
+      <li>The consumer decides whether to disclose <code>s</code> and bears a disclosure, hassle, or stigma cost <code>kappa(s,y)</code>.</li>
+      <li>After observing the disclosed signal, the firm offers a menu of quality and payment pairs <code>(q,t)</code>. Production cost is <code>c(q)</code>.</li>
+      <li>Consumer utility is <code>theta*q - t - kappa</code>. The public objective can place larger welfare weights on lower incomes and subtract administration, privacy, and labor-supply costs.</li>
+    </ul>
+    <div class="equations" aria-label="Model equations">
+      <p>u(y, theta, s) = theta q(s, theta) - t(s, theta) - kappa(s,y)</p>
+      <p>profit = E[t(s, theta) - c(q(s, theta))]</p>
+      <p>W = E[omega(y) u(y, theta, s)] + lambda profit - A(pi) - P(pi) - L(pi)</p>
+      <p>Choose pi subject to Bayes plausibility, firm best response, IC, IR, voluntary disclosure, and policy constraints.</p>
+    </div>
+    <p>The formal work should compare a binary credential, several income bands, and no credential. It should also compare a discount-only rule with unrestricted personalized pricing. The baseline price cannot simply be treated as fixed: firms may change it when the policy is introduced.</p>
+
+    <h3>Questions for the theory note</h3>
+    <ol>
+      <li><strong>Optimal coarseness.</strong> When does another income band improve targeting enough to justify greater rent extraction, privacy exposure, and administration?</li>
+      <li><strong>Voluntary disclosure.</strong> Which consumers reveal the credential, and how does selected take-up change the firm's posterior?</li>
+      <li><strong>Discount-only pricing.</strong> Does a ban on markups protect consumers once the firm can adjust the public standard price, quality, or product range?</li>
+      <li><strong>Distribution within income groups.</strong> Which low-income consumers gain or lose once valuation and outside options vary within the eligible group?</li>
+      <li><strong>Endogenous income.</strong> Do thresholds alter work, reporting, or benefit-claiming decisions when income is produced under a nonlinear tax schedule?</li>
+      <li><strong>Competition and repeated interaction.</strong> Does the credential intensify competition for eligible customers, or create a new route for data-linked price extraction?</li>
+    </ol>
+    <details>
+      <summary>Candidate propositions and comparative statics</summary>
+      <div>
+        <ul>
+          <li>A signal that lowers the high-to-low valuation ratio in the eligible group reduces the standard screening distortion for its low valuation type, holding other features fixed.</li>
+          <li>Finer segmentation need not monotonically improve consumer welfare. It improves fit but can increase extraction and disclosure costs.</li>
+          <li>Under voluntary disclosure, take-up costs can undo targeting and can make observed users unrepresentative of eligible consumers.</li>
+          <li>Under a discount-only rule, adoption requires the additional margin from eligible demand to cover the discount and implementation cost. The firm's response in the standard offer is part of the equilibrium.</li>
+          <li>Income thresholds can create labor-supply or reporting distortions; smoothing the credential or using lagged eligibility may reduce them at the cost of weaker targeting.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section id="literature">
+    <h2>Relation to existing work</h2>
+    <p>The closest papers already establish that segmentation, disclosure, and nonlinear pricing can divide surplus in many ways. The defensible contribution is therefore narrower: a public eligibility credential based on noisy income, evaluated with distributional weights and constrained use.</p>
+    <ul class="literature">
+      <li><cite><a href="https://www.aeaweb.org/articles?id=10.1257/aer.20130848">Bergemann, Brooks, and Morris (2015), “The Limits of Price Discrimination”</a><span class="tag">information design</span></cite>Characterizes the welfare possibilities generated by market segmentation. It supplies the broad benchmark; the OpportunityCard cannot be presented as if designed segmentation were new.</li>
+      <li><cite><a href="https://academic.oup.com/restud/article/90/2/538/6609217">Ali, Lewis, and Vasserman (2023), “Voluntary Disclosure and Personalized Pricing”</a><span class="tag">disclosure</span></cite>Shows how consumer control over disclosure can improve welfare under some technologies and competitive conditions. It is central to any claim that optional presentation of a credential is protective.</li>
+      <li><cite><a href="https://www.aeaweb.org/articles?id=10.1257/aeri.20210426">Haghpanah and Siegel (2022), “The Limits of Multiproduct Price Discrimination”</a><span class="tag">multiproduct</span></cite>Clarifies constraints on price discrimination when firms can vary products, not only prices.</li>
+      <li><cite><a href="https://cowles.yale.edu/sites/default/files/2026-03/d2498_0.pdf">Bergemann, Heumann, and Wang (2026), “Screening and Segmenting: A Consumer Surplus Perspective”</a><span class="tag">closest theory</span></cite>Directly combines screening and segmentation. Its consumer-optimal allocation depends on demand and supply elasticities. The proposed note must show what income-linked social weights, voluntary take-up, and policy constraints add.</li>
+      <li><cite><a href="https://arxiv.org/abs/2406.14174">Augias, Ghersengorin, and Barreto (2024; revised 2026), “Redistribution Through Market Segmentation”</a><span class="tag">redistribution</span></cite>Studies progressive segmentation and the tradeoff between redistribution and producer profit. This is a close antecedent for the public-policy objective.</li>
+      <li><cite><a href="https://www.journals.uchicago.edu/doi/10.1086/720793">Dubé and Misra (2023), “Personalized Pricing and Consumer Welfare”</a><span class="tag">field evidence</span></cite>Finds higher profit, lower prices for a majority, and lower aggregate consumer surplus in one field setting. It warns against using the share receiving lower prices as a welfare measure.</li>
+      <li><cite><a href="https://academic.oup.com/qje/article/134/4/2011/5523148">DellaVigna and Gentzkow (2019), “Uniform Pricing in U.S. Retail Chains”</a><span class="tag">retail evidence</span></cite>Documents nearly uniform chain pricing and estimates that flexible pricing could lower relative prices in poorer areas. It motivates testing why firms currently leave geographic or income-linked differentiation unused.</li>
+      <li><cite><a href="https://academic.oup.com/restud/article/90/3/1228/6651855">Fillmore (2023), “Price Discrimination and Public Policy in the U.S. College Market”</a><span class="tag">policy evidence</span></cite>Finds redistribution toward low-income students on average alongside losses for a substantial minority. Average group effects are therefore not enough.</li>
+    </ul>
+    <details>
+      <summary>Older foundations</summary>
+      <div>
+        <ul>
+          <li><a href="https://maskin.scholars.harvard.edu/publications/monopoly-incomplete-information">Maskin and Riley (1984)</a> provides the nonlinear-pricing foundation.</li>
+          <li><a href="https://deepblue.lib.umich.edu/items/f38d324b-79b7-48f3-987a-bb18a87824d9">Varian (1985)</a>, <a href="https://pubs.aeaweb.org/doi/abs/10.1257/aer.100.4.1601">Aguirre, Cowan, and Vickers (2010)</a>, and <a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1467-6451.2012.00479.x">Cowan (2012)</a> develop welfare analysis for third-degree price discrimination.</li>
+          <li><a href="https://ideas.repec.org/a/bla/jpbect/v4y2002i2p139-161.html">Cremer and Gahvari (2002)</a> links nonlinear pricing to optimal tax design, relevant when income and labor supply are endogenous.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section id="empirics">
+    <h2>Empirical designs</h2>
+    <p>Each design below names a target quantity and the assumptions needed to interpret it. The first step in the administrative-data studies is a feasibility audit; a convenient policy date is not itself an identification strategy.</p>
+
+    <div class="design">
+      <article class="design-row">
+        <h3>1. UK benefit verification for broadband social tariffs</h3>
+        <dl class="design-grid">
+          <dt>Estimand</dt><dd>The effect of lowering verification friction on eligible households' take-up, bills, switching, and retention.</dd>
+          <dt>Preferred design</dt><dd>Customer-level randomized encouragement or phased implementation with a provider. A provider-by-month event study is a weaker fallback.</dd>
+          <dt>Data</dt><dd>Eligibility checks, successful matches, offers, take-up, plan, bill, churn, and a defensible eligible denominator.</dd>
+          <dt>Assumptions</dt><dd>For staggered adoption, timing must not be driven by unobserved changes in provider demand or marketing; untreated units must supply a credible counterfactual.</dd>
+          <dt>Main threats</dt><dd>Endogenous provider adoption, concurrent campaigns, mismeasured eligibility, selective consent, and switching between providers.</dd>
+        </dl>
+      </article>
+
+      <article class="design-row">
+        <h3>2. Brazil's 2022 automatic electricity-tariff enrollment</h3>
+        <dl class="design-grid">
+          <dt>Estimand</dt><dd>The effect of automatic matching on enrollment, bills, consumption, arrears, and disconnection among eligible households.</dd>
+          <dt>Preferred design</dt><dd>Linked household records with variation in pre-reform non-enrollment or matching exposure across distributors, supplemented by event-time diagnostics.</dd>
+          <dt>Data</dt><dd>Administrative eligibility, tariff enrollment date, billing and consumption histories, distributor, location, and disconnection outcomes.</dd>
+          <dt>Assumptions</dt><dd>Exposure differences must not proxy for differential shocks. Any threshold design requires continuity of potential outcomes and no simultaneous programs at the cutoff.</dd>
+          <dt>Main threats</dt><dd>A national reform date, pandemic-era shocks, changes in other transfers or tariffs, record-linkage errors, and endogenous meter-account ownership.</dd>
+        </dl>
+      </article>
+
+      <article class="design-row">
+        <h3>3. Merchant field trial</h3>
+        <dl class="design-grid">
+          <dt>Estimand</dt><dd>Incremental effects of a verified discount relative to an untargeted promotion and to an equivalent voucher or cash benefit.</dd>
+          <dt>Preferred design</dt><dd>Cluster randomization at the store or market level, with pre-specified standard prices and enough time to observe firm adjustments.</dd>
+          <dt>Data</dt><dd>Transactions, eligibility and take-up, product quality and availability, prices to ineligible customers, merchant margin, resale, complaints, and administration cost.</dd>
+          <dt>Assumptions</dt><dd>Clusters must limit customer and pricing spillovers; treatment arms must have comparable transfer values; measurement must include nonparticipants.</dd>
+          <dt>Main threats</dt><dd>Cross-store shopping, retailer repricing, short-run novelty, staff discretion, stigma, substitution across products, and insufficient power for distributional outcomes.</dd>
+        </dl>
+      </article>
+
+      <article class="design-row">
+        <h3>4. Survey experiment on take-up and legitimacy</h3>
+        <dl class="design-grid">
+          <dt>Estimand</dt><dd>Effects of verifier, disclosure method, income threshold, and discount-only language on stated take-up, perceived fairness, and privacy concern.</dd>
+          <dt>Preferred design</dt><dd>Randomized vignettes with comprehension checks, open-text explanations, and oversampling near plausible eligibility thresholds.</dd>
+          <dt>Use</dt><dd>Choose implementation language and detect obvious objections before a field test.</dd>
+          <dt>Limit</dt><dd>It measures stated reactions, not purchases, firm responses, equilibrium welfare, or actual disclosure behavior.</dd>
+        </dl>
+      </article>
+
+      <article class="design-row">
+        <h3>5. Transaction-data structural exercise</h3>
+        <dl class="design-grid">
+          <dt>Estimand</dt><dd>Income-specific demand and counterfactual prices, quantities, quality choices, and surplus under a discount-only credential.</dd>
+          <dt>Preferred design</dt><dd>Estimate demand using transaction or scanner data linked to coarse income measures, then impose alternative firm-response models.</dd>
+          <dt>Use</dt><dd>Screen markets and parameter regions where a pilot is plausible; clarify which elasticities drive the result.</dd>
+          <dt>Main threats</dt><dd>Price endogeneity, weak outside-option measurement, unmodeled supply responses, income measurement error, and extrapolation beyond observed pricing.</dd>
+        </dl>
+      </article>
+    </div>
+
+    <details>
+      <summary>Minimum pre-analysis outcomes for a field test</summary>
+      <div>
+        <ul>
+          <li>Purchases and expenditure by eligibility and take-up status.</li>
+          <li>The posted standard price, discounts outside the program, quality, stockouts, and product removal.</li>
+          <li>Merchant revenue, variable margin, acquisition, and retention.</li>
+          <li>Application completion, false rejection, appeal, time cost, perceived stigma, and privacy incidents.</li>
+          <li>Effects on ineligible customers and nonparticipants, not only credential users.</li>
+          <li>Program administration and verification costs.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section id="decision">
+    <h2>What would change the recommendation?</h2>
+    <p>The case for further work becomes stronger if the technical note finds a genuine gap, an administrative-data audit identifies a credible counterfactual, and a field partner can enforce limited disclosure while recording standard-price and quality responses.</p>
+    <p>The case becomes weaker if the remaining theory is already covered, take-up costs dominate, sellers mainly adjust the standard offer, verification cannot be separated from other data uses, or a cash or voucher comparison performs as well at lower cost.</p>
+    <div class="finding">
+      <p><strong>Practical threshold.</strong> Do not move from a research pilot to promotion as a general policy unless eligible consumers gain after firm responses and participation costs, ineligible consumers are not materially harmed, and the result is competitive with a simpler transfer.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Comments:</strong> annotate with Hypothes.is or <a href="mailto:daaronr@gmail.com?subject=OpportunityCard%20technical%20appendix">email me</a>. This page contains no private correspondence or reviewer identities from the project archive.</p>
+    <p class="small"><a href="/">Return to the public research note</a>. Sources were checked against publisher, regulator, or government pages where available; proposed extensions and research designs remain provisional.</p>
+  </footer>
+</main>
+<script src="https://hypothes.is/embed.js" async></script>
+</body>
+</html>

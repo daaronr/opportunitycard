@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who gains from income-based prices? | OpportunityCard model</title>
+<meta name="description" content="An interactive OpportunityCard model: compare pooled and income-based prices, quality, consumer surplus, firm profit and welfare. Inspect assumptions, sensitivity and open research questions.">
+<link rel="canonical" href="https://opportunitycard-ten-years-on.netlify.app/model/">
+<meta property="og:title" content="Who gains from income-based prices?">
+<meta property="og:description" content="Explore income-based prices, product quality and welfare in two explicit, illustrative economic models.">
+<meta property="og:url" content="https://opportunitycard-ten-years-on.netlify.app/model/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OpportunityCard model explorer","url":"https://opportunitycard-ten-years-on.netlify.app/model/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"author":{"@type":"Person","name":"David Reinstein","url":"https://www.davidreinstein.org/"}}</script>
+<style>
+:root{--paper:#fafaf7;--ink:#202925;--muted:#59675f;--green:#17654e;--green-light:#e8f1eb;--rust:#9b492c;--rule:#d5ddd7;--surface:#fff;--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 var(--serif)}a{color:var(--green);text-underline-offset:3px}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:3px}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:white;z-index:10;padding:1rem}.wrap{max-width:1220px;margin:auto;padding:0 28px}nav.project-nav{display:flex;gap:.6rem 1.5rem;flex-wrap:wrap;justify-content:space-between;padding:1.2rem 0;border-bottom:1px solid var(--rule);font:600 .82rem/1.5 var(--sans)}.project-nav span{display:flex;gap:1rem;flex-wrap:wrap}.eyebrow{color:var(--green);font:700 .73rem/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;margin:0 0 .8rem}.hero{padding:2.2rem 0 1.3rem;max-width:980px}h1{font-size:clamp(2.1rem,4.5vw,3rem);line-height:1.05;letter-spacing:-.025em;margin:0 0 1rem;font-weight:600}.lead{font-size:1.18rem;line-height:1.5;color:var(--muted);max-width:740px;margin:0 0 1rem}.small{font:.86rem/1.5 var(--sans);color:var(--muted)}.small a{color:inherit}.jump{display:flex;gap:.5rem 1.2rem;flex-wrap:wrap;font:600 .82rem/1.5 var(--sans);padding:0 0 1.5rem}.jump a{text-decoration:none}.workspace{display:grid;grid-template-columns:290px minmax(0,1fr);gap:2.2rem;align-items:start}.controls{border:1px solid var(--rule);background:var(--surface);padding:1.25rem;border-radius:6px;position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto}.controls h2{margin:0 0 .8rem;font-size:1.35rem}.field{margin-bottom:1.1rem}.field label{display:flex;justify-content:space-between;gap:.6rem;font:600 .84rem/1.45 var(--sans)}.field output{font-variant-numeric:tabular-nums;color:var(--green);white-space:nowrap}.field input{display:block;width:100%;accent-color:var(--green);height:25px;margin:.4rem 0 .1rem}.field select{width:100%;padding:.5rem;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:3px;margin-top:.35rem;font:.86rem/1.4 var(--sans)}.hint{font:.77rem/1.45 var(--sans);color:var(--muted);margin:.2rem 0 0}.controls details{border-top:1px solid var(--rule);padding:.7rem 0 0;margin-top:.4rem}.controls summary{font:600 .84rem/1.4 var(--sans);margin-bottom:.8rem}.controls details .field:last-child{margin-bottom:.4rem}.button{border:1px solid var(--green);color:var(--green);background:var(--surface);padding:.48rem .75rem;border-radius:4px;font:600 .82rem/1.4 var(--sans)}.button.primary{background:var(--green);color:white}.actions{display:flex;gap:.5rem;flex-wrap:wrap}.control-actions{border-top:1px solid var(--rule);padding-top:1rem;margin-top:1rem}.status{font:.8rem/1.4 var(--sans);margin:.5rem 0 0;min-height:1.1rem}.examples{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1rem}.examples button{font:.77rem/1.3 var(--sans);padding:.4rem .55rem;background:transparent;border:1px solid var(--rule);border-radius:3px;color:var(--muted)}.examples button:hover{border-color:var(--green);color:var(--green)}.results h2,.lower h2{margin:0 0 .8rem;font-size:1.65rem;line-height:1.2;font-weight:600}.anchor{text-decoration:none;color:inherit}.anchor:after{content:' #';color:var(--muted);font-size:.7em}.context{font:.87rem/1.5 var(--sans);color:var(--muted);margin:0 0 1.1rem}.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.kpi{padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--green);border-radius:4px}.kpi h3{font:600 .82rem/1.4 var(--sans);margin:0 0 .45rem}.number{font:600 1.85rem/1.2 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.03em}.unit{font:.75rem/1.4 var(--sans);color:var(--muted);margin-top:.25rem}.positive{color:var(--green)}.negative{color:var(--rust)}.neutral{color:var(--muted)}.finding{padding:1rem 1.1rem;background:var(--green-light);border-left:3px solid var(--green);margin:1rem 0 1.7rem}.finding p{margin:0;font-size:.98rem}.panel{margin:0 0 1.8rem}.panel h3{font-size:1.2rem;margin:0 0 .4rem}.bar-rows{margin-top:1rem}.bar-row{display:grid;grid-template-columns:9.3rem minmax(0,1fr) 4.3rem;align-items:center;gap:.7rem;font:.8rem/1.4 var(--sans);padding:.45rem 0}.track{height:18px;position:relative;background:linear-gradient(90deg,#f4efeb 0 50%,#eef3ef 50%)}.track:before{content:'';position:absolute;left:50%;height:100%;border-left:1px solid #718478}.bar{position:absolute;top:3px;height:12px;background:var(--green)}.bar.loss{background:var(--rust)}.bar-value{text-align:right;font-variant-numeric:tabular-nums}.bar-legend{display:flex;justify-content:space-between;margin-left:10rem;margin-right:5rem;font:.72rem/1.3 var(--sans);color:var(--muted)}table{border-collapse:collapse;width:100%;font:.85rem/1.4 var(--sans);font-variant-numeric:tabular-nums;table-layout:fixed}caption{text-align:left;color:var(--muted);font-size:.79rem;line-height:1.45;padding:.4rem 0 .7rem}th,td{padding:.5rem .55rem;border-bottom:1px solid var(--rule);vertical-align:top}thead th{color:var(--muted);font-size:.75rem;font-weight:600;text-align:right}thead th:first-child,tbody th{text-align:left}tbody th{font-weight:500}td{text-align:right}td small{display:block;color:var(--muted);font-size:.74rem}.compare col:first-child{width:40%}.compare col:not(:first-child){width:20%}.menu-table col:first-child{width:30%}.menu-table col:not(:first-child){width:23.333%}.menu-table td{white-space:normal}.table-wrap{max-width:100%}.plot{width:100%;height:290px;display:block;background:var(--surface);border:1px solid var(--rule);border-radius:4px}.plot text{font:12px var(--sans);fill:var(--muted)}.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font:.77rem/1.4 var(--sans);margin:.6rem 0}.legend span:before{content:'';display:inline-block;width:1.3rem;height:3px;background:var(--color);vertical-align:middle;margin-right:.4rem}.sweep-control{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font:.84rem/1.4 var(--sans);margin:.8rem 0}.sweep-control select{max-width:100%;padding:.4rem;border:1px solid var(--rule);background:white;color:var(--ink)}.axis-label{text-align:center;font:.78rem/1.4 var(--sans);color:var(--muted);margin:.5rem 0}.results details,.lower details{border:1px solid var(--rule);background:var(--surface);padding:.8rem 1rem;margin:1rem 0}.results summary,.lower summary{cursor:pointer;font:600 .86rem/1.4 var(--sans)}details p:last-child{margin-bottom:0}.math{font:.87rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f1f3f0;padding:1rem;border-radius:4px;overflow-wrap:anywhere}.lower{margin:3rem 0 0;padding-top:2rem;border-top:1px solid var(--rule)}.lower section{margin-bottom:2.8rem}.reading{max-width:820px}.reading p{margin:0 0 1rem}.reading h3{font-size:1.15rem;margin:1.5rem 0 .5rem}.reading li{margin-bottom:.55rem}.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}.research-grid h3{margin-top:0}footer{border-top:1px solid var(--rule);padding:1.3rem 0 3rem;font:.8rem/1.55 var(--sans);color:var(--muted)}footer p{margin:.4rem 0}.noscript{padding:1rem;background:#fff0d8;border:1px solid #d0a458}input[type=range]{touch-action:pan-y}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:950px){.workspace{grid-template-columns:255px minmax(0,1fr);gap:1.3rem}.wrap{padding:0 20px}.bar-row{grid-template-columns:7.5rem minmax(0,1fr) 3.8rem;gap:.4rem}.bar-legend{margin-left:8rem;margin-right:4.2rem}.number{font-size:1.55rem}}
+@media(max-width:720px){.wrap{padding:0 16px}.hero{padding-top:2rem}.workspace{grid-template-columns:1fr}.controls{position:static;max-height:none;overflow:visible}.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}.full{grid-column:1/-1}.kpis{gap:.6rem}.kpi{padding:.8rem}.research-grid{grid-template-columns:1fr}.controls details{grid-column:1/-1}.controls details .advanced-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}.control-actions{grid-column:1/-1}.compare col:first-child{width:37%}.compare col:not(:first-child){width:21%}th,td{padding:.45rem .3rem}table{font-size:.78rem}.menu-table{font-size:.76rem}.menu-table col:first-child{width:29%}.menu-table col:not(:first-child){width:23.667%}.lower{margin-top:2rem}.plot{height:270px}}
+@media(max-width:380px){.control-grid,.controls details .advanced-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.bar-row{grid-template-columns:6.6rem minmax(0,1fr) 3.8rem}.number{font-size:1.45rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.controls,.actions,.examples,.jump{display:none}.workspace{display:block}.wrap{max-width:none}.kpis{break-inside:avoid}details{display:block}.plot{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#results">Skip to model results</a>
+<div class="wrap">
+<nav class="project-nav" aria-label="OpportunityCard pages"><a href="https://daaronr.github.io/opportunitycard/">OpportunityCard</a><span><a href="/">Research note</a><a href="/technical/">Technical appendix</a><a href="https://projects.davidreinstein.org/#opportunitycard">More projects</a></span></nav>
+<header class="hero"><p class="eyebrow">Interactive model · 28 October 2026</p><h1>Who gains from income-based prices?</h1><p class="lead">Compare one offer for everyone with offers based on an income label. Change the population, preferences and costs; see what happens to consumer surplus, quality and profit.</p><p class="small">Two illustrative monopoly models. Values are model units, not estimates of an OpportunityCard rollout. <a href="#method">Read the assumptions</a>.</p></header>
+<nav class="jump" aria-label="On this page"><a href="#inputs">Assumptions</a><a href="#results">Results</a><a href="#sensitivity">Sensitivity</a><a href="#method">How it works</a><a href="#questions">Research questions</a></nav>
+<noscript><p class="noscript">Enable JavaScript to calculate results. The assumptions and equations below remain readable without it.</p></noscript>
+<main>
+<div class="workspace">
+<aside class="controls" aria-labelledby="inputs"><h2 id="inputs"><a class="anchor" href="#inputs">Set the assumptions</a></h2>
+<form id="controls" class="control-grid" autocomplete="off">
+<div class="field full"><label for="mode">Seller's choice</label><select id="mode"><option value="screening">Price and quality menus</option><option value="fixed">Price of one fixed product</option></select><p class="hint" id="mode-hint">The seller designs a basic and a premium offer; buyers choose between them.</p></div>
+<div class="field"><label for="share">Share of people in poorer group<output id="out-share" for="share"></output></label><input id="share" type="range" min="0.05" max="0.95" step="0.01"><p class="hint">Poorer and richer describe income groups, not valuation.</p></div>
+<div class="field"><label for="poorHigh">High valuation: poorer group<output id="out-poorHigh" for="poorHigh"></output></label><input id="poorHigh" type="range" min="0" max="1" step="0.01"></div>
+<div class="field"><label for="richHigh">High valuation: richer group<output id="out-richHigh" for="richHigh"></output></label><input id="richHigh" type="range" min="0" max="1" step="0.01"></div>
+<div class="field"><label for="low">Low valuation (θL)<output id="out-low" for="low"></output></label><input id="low" type="range" min="0.25" max="2" step="0.05"><p class="hint">Value of one unit of quality for a low-valuation buyer.</p></div>
+<div class="field"><label for="gap">Extra value for high type<output id="out-gap" for="gap"></output></label><input id="gap" type="range" min="0.1" max="3" step="0.05"><p class="hint">High valuation = low valuation + this gap.</p></div>
+<div class="field"><label for="cost">Production cost coefficient (k)<output id="out-cost" for="cost"></output></label><input id="cost" type="range" min="0.25" max="4" step="0.05"><p class="hint">Cost of quality q is k × q² / 2; no income or budget constraint.</p></div>
+<details><summary>Signal accuracy and welfare judgments</summary><div class="advanced-grid">
+<div class="field"><label for="accuracy">Income-label accuracy<output id="out-accuracy" for="accuracy"></output></label><input id="accuracy" type="range" min="0.5" max="1" step="0.01"></div>
+<div class="field"><label for="poorWeight">Weight on poorer consumers<output id="out-poorWeight" for="poorWeight"></output></label><input id="poorWeight" type="range" min="1" max="5" step="0.1"></div>
+<div class="field"><label for="profitWeight">Weight on seller profit (λ)<output id="out-profitWeight" for="profitWeight"></output></label><input id="profitWeight" type="range" min="0" max="2" step="0.1"></div>
+<div class="field"><label for="admin">Administration cost / person<output id="out-admin" for="admin"></output></label><input id="admin" type="range" min="0" max="0.5" step="0.005"><p class="hint">A social cost, per person in the full population, only with labels.</p></div>
+<p class="hint full">Accuracy is the probability of a correct income label, equal for both groups. Every buyer receives an observed label; voluntary disclosure is a separate research question.</p></div></details>
+<div class="control-actions"><div class="actions"><button class="button primary" type="button" id="share-scenario">Copy this scenario</button><button class="button" type="reset">Reset</button></div><p class="status" id="status" role="status" aria-live="polite"></p><input id="share-fallback" type="text" readonly hidden aria-label="Scenario link" style="width:100%"></div>
+</form></aside>
+<div class="results" id="results"><h2><a class="anchor" href="#results">What changes?</a></h2><p class="context">All changes are <strong>income-label offers minus one pooled offer</strong>. Income and valuation are separate: either group can contain buyers who value the product highly.</p>
+<div class="examples" aria-label="Example scenarios"><button type="button" data-preset="original">Screening example</button><button type="button" data-preset="equal">Same preferences</button><button type="button" data-preset="reverse">Reverse association</button><button type="button" data-preset="access">Fixed product: access expands</button></div>
+<div class="kpis">
+<div class="kpi"><h3>Poorer consumers' surplus</h3><div class="number" id="k-poor">—</div><div class="unit">change per poorer person</div></div>
+<div class="kpi"><h3>Richer consumers' surplus</h3><div class="number" id="k-rich">—</div><div class="unit">change per richer person</div></div>
+<div class="kpi"><h3>Seller's profit</h3><div class="number" id="k-profit">—</div><div class="unit">change per person in the full population</div></div>
+<div class="kpi"><h3>Net total surplus</h3><div class="number" id="k-total">—</div><div class="unit">change per person, after administration cost</div></div>
+</div>
+<div class="finding"><p id="finding" aria-live="polite">Calculating the comparison…</p></div>
+<section class="panel" aria-labelledby="distribution"><h3 id="distribution">Who keeps more surplus?</h3><p class="small">Surplus is the buyer's value from the purchase minus the payment. Bars show the change per person of each type, averaged over label errors.</p><div id="distribution-bars" class="bar-rows"></div><div class="bar-legend"><span>Loss ←</span><span>0</span><span>→ Gain</span></div><p class="small" id="low-type-note"></p></section>
+<section class="panel" aria-labelledby="accounting"><h3 id="accounting">The full accounting</h3><div class="table-wrap"><table class="compare"><colgroup><col><col><col><col></colgroup><caption>Levels and changes in model units. “Per person” uses the full population unless a group is named. Trade is a population share.</caption><thead><tr><th scope="col">Measure</th><th scope="col">One offer</th><th scope="col">Income labels</th><th scope="col">Change</th></tr></thead><tbody id="accounting-body"></tbody></table></div><p class="small">Net total surplus adds consumer surplus and profit, then subtracts administration cost. The weighted criterion below applies your chosen weights; it does not change the seller's offers.</p><div id="weighted-result" class="finding"></div><button type="button" class="button" id="download">Download scenario and results (CSV)</button></section>
+<section class="panel" aria-labelledby="menus"><h3 id="menus">What does the seller offer?</h3><p class="small" id="menu-explanation"></p><table class="menu-table"><colgroup><col><col><col><col></colgroup><caption>Quality and payment for each valuation type. A quality of zero means no purchase. When buyers are indifferent, they take the designated offer.</caption><thead><tr><th scope="col">Menu</th><th scope="col">High-value share</th><th scope="col">Low-value buyer<br>quality / payment</th><th scope="col">High-value buyer<br>quality / payment</th></tr></thead><tbody id="menu-body"></tbody></table></section>
+<section class="panel" aria-labelledby="sensitivity"><h2 id="sensitivity"><a class="anchor" href="#sensitivity">Where does the conclusion change?</a></h2><p class="small">Vary one assumption while holding all the others at your current settings. Each line is a change per person in the full population; the dotted vertical line marks your current setting. Curves connect 51 sampled settings; switches in who is served can create jumps.</p><div class="sweep-control"><label for="sweep">Vary</label><select id="sweep"><option value="richHigh">High-valuation share among richer people</option><option value="accuracy">Income-label accuracy</option><option value="cost">Production cost coefficient</option></select></div><svg id="sensitivity-plot" class="plot" role="img" aria-labelledby="plot-title plot-description"></svg><div class="axis-label" id="axis-label"></div><div class="legend"><span style="--color:#17654e">Consumer surplus</span><span style="--color:#9b492c">Net total surplus</span><span style="--color:#586aa0">Weighted criterion</span></div><details><summary>Read a sample of the plotted numbers</summary><table class="compare"><colgroup><col><col><col><col></colgroup><caption id="sweep-caption"></caption><thead><tr><th id="sweep-heading" scope="col">Assumption</th><th scope="col">Consumer surplus Δ</th><th scope="col">Net total Δ</th><th scope="col">Weighted Δ</th></tr></thead><tbody id="sweep-body"></tbody></table></details></section>
+</div></div>
+<div class="lower">
+<section class="reading" aria-labelledby="method"><h2 id="method"><a class="anchor" href="#method">How the calculation works</a></h2><p>The dashboard makes the overlapping-income-groups mechanism in the <a href="/technical/#old-model">OpportunityCard technical appendix</a> runnable. The price-and-quality view uses a new, explicit quadratic-cost specification. It illustrates the mechanism; it is not a numerical reproduction of every archival model.</p>
+<h3>1. People, information and costs</h3><p>A share <em>s</em> of the population is poorer. Within each income group, a chosen share has high valuation. Low valuation is <em>θL</em>; high valuation is <em>θH = θL + gap</em>. These are preferences for the product, not income levels or budget limits.</p><p>A buyer's utility is <em>θq − t</em>: valuation times quality, minus payment. Producing quality <em>q</em> costs <em>kq²/2</em>. The firm is a monopolist, knows the distribution of preferences, and cannot observe an individual's valuation. Buyers can decline to buy. Resale and sharing of offers across labels are ruled out.</p><p>With income labels, the probability of a correct label is the selected accuracy. Errors depend on income, not valuation within an income group. The firm recomputes the high-valuation share in each label and optimizes its menu. At 50% accuracy the labels carry no information about income; at 100% they reveal the income group exactly.</p>
+<h3>2. Price and quality menus</h3><p>For a segment whose high-valuation share is <em>h</em>, the optimal menu is:</p><div class="math">qH = θH / k<br>qL = max(0, [θL − h/(1−h) × (θH − θL)] / k)<br>tL = θL × qL<br>tH = θH × qH − (θH − θL) × qL</div><p>At <em>h = 1</em>, the unused low-type offer is set to zero. The high type's quality is efficient in this specification. Low-type quality is reduced to limit the rent that high types keep. If the expression for low-type quality is negative, low types are excluded.</p><p>Low types keep zero surplus in this model. High types keep <em>(θH − θL)qL</em>, just enough to stop them choosing the basic offer. This is why better basic quality can raise high types' surplus while low types pay for their quality improvement. Ties are resolved in favor of the designated menu entry.</p>
+<h3>3. One fixed product</h3><p>The alternative view fixes quality at one, so unit cost is <em>k/2</em>. For each segment, the seller compares selling to everyone at <em>θL</em>, selling only to high types at <em>θH</em>, and making no sales. It chooses the most profitable option. A positive-profit tie goes to the lower price; zero profit goes to no trade. There is no choice of product quality in this view.</p>
+<h3>4. Welfare and the comparison</h3><p>The one-offer baseline is optimized for the pooled population. The income-label case optimizes each label's menu. The firm can reproduce its pooled offer, so information cannot reduce its gross profit here. Administration cost is a separate social resource cost, charged per person in the full population only in the income-label case; it is not a fee paid by buyers or the firm.</p><div class="math">Net total surplus = total consumer surplus + profit − administration cost<br>Weighted criterion = wP × poorer consumers' total surplus<br>+ richer consumers' total surplus + λ × profit − administration cost</div><p>The weighted criterion is a judgment you can change. Poorer and richer consumer surpluses are aggregated using their population shares before applying the weights. Weight one on all surpluses reproduces net total surplus. These weights do not model marginal utility of income or a tax-and-transfer system.</p>
+<details><summary>What this does not solve</summary><p>Everyone receives an observed income label. Optional disclosure, endogenous take-up, stigma and privacy costs are not solved. Nor are competition, a discount-only constraint with a changing standard price, budgets, income reporting, labor supply, multiple goods or a government's optimal credential rule. A more accurate label is not itself proof of a better policy.</p><p>Defaults are illustrative, not estimated from data. Welfare changes can reverse across assumptions and across the two model views. Formal equations and automated numerical checks make the assumptions inspectable; they do not establish empirical relevance.</p></details>
+<p class="small">Further reading: <a href="/technical/#model">proposed model extensions</a> · <a href="/technical/#literature">literature map</a> · <a href="https://repository.essex.ac.uk/15616/">original 2015 discussion paper</a> · <a href="https://github.com/daaronr/opportunitycard/tree/main/research-note/model">dashboard source and calculation notes</a>.</p>
+</section>
+<section aria-labelledby="questions"><h2 id="questions"><a class="anchor" href="#questions">Questions to carry into research</a></h2><div class="research-grid"><div class="reading"><h3>Explore here</h3><ul><li><strong>Who gains within each income group?</strong> Separate valuation from income, and inspect both the type-level changes and the group averages.</li><li><strong>How informative must the label be?</strong> Vary accuracy and compare extra gross surplus with the administration cost.</li><li><strong>Does quality choice change the story?</strong> Compare screening with the fixed-product view.</li><li><strong>Whose surplus counts?</strong> Change the poorer-consumer and profit weights while keeping the seller's incentives fixed.</li></ul></div><div class="reading"><h3>Require a further model or evidence</h3><ul><li><strong>Who would disclose a credential voluntarily?</strong> The firm learns from both disclosure and non-disclosure.</li><li><strong>Can a discount-only rule protect buyers?</strong> Firms can change the standard offer and product range.</li><li><strong>How do firms compete and people respond?</strong> Entry, switching, stigma, reporting and privacy may alter the result.</li><li><strong>Which settings can identify these effects?</strong> See the <a href="/technical/#empirics">proposed empirical designs</a>, with their data requirements and identification threats.</li></ul></div></div></section>
+</div>
+</main>
+<footer><p><a href="/">OpportunityCard research note</a> · <a href="/technical/">Technical appendix</a> · <a href="https://daaronr.github.io/opportunitycard/">All papers and posts</a> · <a href="https://projects.davidreinstein.org/">More projects by David Reinstein</a></p><p>Built with Codex at David Reinstein's direction, October 2026. Illustrative analytic models; independent expert review is welcome. The calculator runs in your browser and works offline when this HTML file is saved. Comments on the research note and technical appendix are open through Hypothes.is.</p></footer>
+</div>
+<script id="model-engine">
+const OpportunityModel = (() => {
+  'use strict';
+  const defaults = {mode:'screening',share:0.6,poorHigh:0.25,richHigh:0.65,low:1,gap:1,cost:1,accuracy:1,poorWeight:2,profitWeight:1,admin:0};
+  const bounds = {share:[0.05,0.95],poorHigh:[0,1],richHigh:[0,1],low:[0.25,2],gap:[0.1,3],cost:[0.25,4],accuracy:[0.5,1],poorWeight:[1,5],profitWeight:[0,2],admin:[0,0.5]};
+  function normalize(input={}) {
+    const p={...defaults,mode:input.mode==='fixed'?'fixed':'screening'};
+    for(const [key,[lo,hi]] of Object.entries(bounds)) {
+      const x=Number(input[key]);
+      p[key]=input[key]!==undefined && input[key]!==null && input[key]!=='' && Number.isFinite(x)?Math.max(lo,Math.min(hi,x)):defaults[key];
+    }
+    return p;
+  }
+  // Solve each menu independently. The firm observes the segment, never valuation.
+  function menu(h,p) {
+    const l=p.low,H=l+p.gap,k=p.cost;
+    let qL,qH,tL,tH;
+    if(p.mode==='fixed') {
+      const c=k/2,all=l-c,high=h*(H-c);
+      // At a tie choose the lower price, then no trade if profit is zero.
+      if(Math.max(all,high)<=1e-12){qL=qH=tL=tH=0;}
+      else if(all>=high-1e-12){qL=qH=1;tL=tH=l;}
+      else {qL=tL=0;qH=1;tH=H;}
+    } else {
+      qH=H/k;
+      const virtual=h>=1?0:l-(h/(1-h))*p.gap;
+      qL=Math.max(0,virtual/k);
+      tL=l*qL;
+      tH=H*qH-p.gap*qL;
+    }
+    const low={q:qL,t:tL,u:l*qL-tL,c:k*qL*qL/2,served:qL>1e-12?1:0};
+    const high={q:qH,t:tH,u:H*qH-tH,c:k*qH*qH/2,served:qH>1e-12?1:0};
+    return {h,low,high,profit:(1-h)*(low.t-low.c)+h*(high.t-high.c)};
+  }
+  function calculate(input={}) {
+    const p=normalize(input),s=p.share,a=p.accuracy;
+    const types=[
+      {key:'poorLow',label:'Poorer, low valuation',group:'poor',taste:'low',mass:s*(1-p.poorHigh),signal:a},
+      {key:'poorHigh',label:'Poorer, high valuation',group:'poor',taste:'high',mass:s*p.poorHigh,signal:a},
+      {key:'richLow',label:'Richer, low valuation',group:'rich',taste:'low',mass:(1-s)*(1-p.richHigh),signal:1-a},
+      {key:'richHigh',label:'Richer, high valuation',group:'rich',taste:'high',mass:(1-s)*p.richHigh,signal:1-a}
+    ];
+    const h=s*p.poorHigh+(1-s)*p.richHigh;
+    const pooled=menu(h,p);
+    const segments=[0,1].map(index=>{
+      const mass=types.reduce((v,t)=>v+t.mass*(index===0?t.signal:1-t.signal),0);
+      const high=types.filter(t=>t.taste==='high').reduce((v,t)=>v+t.mass*(index===0?t.signal:1-t.signal),0);
+      return {...menu(mass>0?high/mass:0,p),mass,label:index===0?'Lower-income label':'Other label'};
+    });
+    function outcomes(segmented) {
+      const rows=types.map(type=>{
+        const choices=segmented?[[type.signal,segments[0][type.taste]],[1-type.signal,segments[1][type.taste]]]:[[1,pooled[type.taste]]];
+        const row={...type};
+        for(const key of ['q','t','u','c','served'])row[key]=choices.reduce((sum,[prob,choice])=>sum+prob*choice[key],0);
+        return row;
+      });
+      const sum=key=>rows.reduce((v,t)=>v+t.mass*t[key],0);
+      const poor=rows.filter(t=>t.group==='poor').reduce((v,t)=>v+t.mass*t.u,0);
+      const rich=rows.filter(t=>t.group==='rich').reduce((v,t)=>v+t.mass*t.u,0);
+      const cs=poor+rich,profit=sum('t')-sum('c'),admin=segmented?p.admin:0;
+      return {rows,poorCS:poor/s,richCS:rich/(1-s),cs,profit,trade:sum('served'),quality:sum('q'),admin,total:cs+profit-admin,weighted:p.poorWeight*poor+rich+p.profitWeight*profit-admin};
+    }
+    const base=outcomes(false),segmented=outcomes(true),delta={};
+    for(const key of ['poorCS','richCS','cs','profit','trade','quality','total','weighted','admin'])delta[key]=segmented[key]-base[key];
+    return {p,base,segmented,delta,pooled,segments};
+  }
+  function sensitivity(input,key='richHigh',n=51) {
+    const p=normalize(input),[lo,hi]=bounds[key];
+    return Array.from({length:n},(_,i)=>{const x=lo+(hi-lo)*i/(n-1);return {x,...calculate({...p,[key]:x}).delta};});
+  }
+  function yScale(values,height=200,pad=15) {
+    let lo=Math.min(0,...values),hi=Math.max(0,...values);
+    if(hi-lo<1e-10){lo=-0.1;hi=0.1;}
+    const margin=(hi-lo)*0.08;lo-=margin;hi+=margin;
+    return {lo,hi,y:v=>height-pad-(v-lo)/(hi-lo)*(height-2*pad)};
+  }
+  return {defaults,bounds,normalize,menu,calculate,sensitivity,yScale};
+})();
+
+</script>
+<script id="model-interface">
+(() => {
+'use strict';
+const M=OpportunityModel,$=id=>document.getElementById(id);
+const keys=Object.keys(M.defaults),query=new URLSearchParams(location.search);
+const unknownVersion=query.has('v')&&query.get('v')!=='1';
+let state=M.normalize(unknownVersion?{}:Object.fromEntries(query)),result;
+const labels={richHigh:'High-valuation share among richer people',accuracy:'Income-label accuracy',cost:'Production cost coefficient'};
+const pct=x=>(100*x).toFixed(0)+'%';
+const fmt=x=>(Math.abs(x)<0.0005?0:x).toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3});
+const signed=x=>(x>0.0005?'+':x< -0.0005?'−':'')+fmt(Math.abs(x));
+const signClass=x=>x>1e-9?'positive':x< -1e-9?'negative':'neutral';
+function showControls(){
+ for(const key of keys){const el=$(key);if(el){el.value=String(state[key]);if(el.type==='range')state[key]=el.valueAsNumber;}}
+ for(const key of Object.keys(M.bounds)){
+  const o=$('out-'+key);if(o)o.textContent=['share','poorHigh','richHigh','accuracy'].includes(key)?pct(state[key]):state[key].toFixed(2);
+ }
+ $('mode-hint').textContent=state.mode==='screening'?'The seller designs a basic and a premium offer; buyers choose between them.':'Quality stays at one. The seller chooses a price or makes no sales.';
+}
+function scenarioURL(){
+ const u=new URL(location.href);u.search='';u.searchParams.set('v','1');
+ for(const key of keys)u.searchParams.set(key,String(state[key]));
+ return u;
+}
+function remember(){
+ const u=new URL(location.href);u.searchParams.set('v','1');
+ for(const key of keys)u.searchParams.set(key,String(state[key]));
+ try{history.replaceState(null,'',u);}catch{/* Saved local files can still calculate without history support. */}
+ $('share-fallback').hidden=true;
+}
+function phrase(value){return value>1e-9?'rises':value< -1e-9?'falls':'is unchanged';}
+function rows(){return [
+ ['Poorer consumers: surplus / poorer person','poorCS'],['Richer consumers: surplus / richer person','richCS'],['All consumers: surplus / person','cs'],["Seller's profit / person",'profit'],['People buying (population share)','trade'],['Average quality / person','quality'],['Administration cost / person','admin'],['Net total surplus / person','total']
+ ];}
+function drawSensitivity(){
+ if(!result)return;
+ const key=$('sweep').value,data=M.sensitivity(state,key),svg=$('sensitivity-plot');
+ const width=Math.max(280,Math.round(svg.getBoundingClientRect().width)),height=270,left=58,right=16,top=18,bottom=35;
+ const scale=M.yScale(data.flatMap(d=>[d.cs,d.total,d.weighted]),height-bottom,top);
+ const [lo,hi]=M.bounds[key],x=v=>left+(v-lo)/(hi-lo)*(width-left-right),y=scale.y;
+ let markup='<title id="plot-title">Sensitivity to '+labels[key]+'</title><desc id="plot-description">Changes in consumer surplus, net total surplus and the weighted criterion relative to the pooled baseline. Numeric samples are in the following expandable table.</desc>';
+ for(let i=0;i<=4;i++){
+  const v=scale.lo+(scale.hi-scale.lo)*i/4,py=y(v),vx=lo+(hi-lo)*i/4;
+  markup+='<line x1="'+left+'" x2="'+(width-right)+'" y1="'+py+'" y2="'+py+'" stroke="#e3e7e3"/>';
+  markup+='<text text-anchor="end" x="'+(left-7)+'" y="'+(py+4)+'">'+v.toFixed(2)+'</text>';
+  markup+='<text text-anchor="middle" x="'+x(vx)+'" y="'+(height-9)+'">'+(key==='cost'?vx.toFixed(2):pct(vx))+'</text>';
+ }
+ markup+='<line x1="'+left+'" x2="'+(width-right)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#718478"/>';
+ for(const [metric,color,dash] of [['cs','#17654e',''],['total','#9b492c',''],['weighted','#586aa0','5 3']]){
+  const path=data.map((d,i)=>(i?'L':'M')+x(d.x).toFixed(3)+','+y(d[metric]).toFixed(3)).join(' ');
+  markup+='<path class="sensitivity-line" data-metric="'+metric+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-dasharray="'+dash+'" d="'+path+'"/>';
+  markup+='<circle cx="'+x(state[key])+'" cy="'+y(result.delta[metric])+'" r="3.5" fill="'+color+'"/>';
+ }
+ markup+='<line x1="'+x(state[key])+'" x2="'+x(state[key])+'" y1="'+top+'" y2="'+(height-bottom)+'" stroke="#64746b" stroke-dasharray="2 4"/>';
+ svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.innerHTML=markup;
+ $('axis-label').textContent=labels[key];$('sweep-heading').textContent=key==='richHigh'?'Richer high-value share':key==='accuracy'?'Label accuracy':'Cost coefficient';
+ $('sweep-caption').textContent='A sample of the curve; the current scenario is also listed. All changes are per person in the full population.';
+ const samples=data.filter((_,i)=>i%5===0).map(d=>({...d,current:false}));samples.push({x:state[key],...result.delta,current:true});samples.sort((a,b)=>a.x-b.x||Number(a.current)-Number(b.current));
+ $('sweep-body').innerHTML=samples.map(d=>'<tr><th scope="row">'+(key==='cost'?d.x.toFixed(2):pct(d.x))+(d.current?' (current)':'')+'</th><td>'+signed(d.cs)+'</td><td>'+signed(d.total)+'</td><td>'+signed(d.weighted)+'</td></tr>').join('');
+}
+function render(){
+ showControls();result=M.calculate(state);const d=result.delta;
+ for(const [id,key] of [['k-poor','poorCS'],['k-rich','richCS'],['k-profit','profit'],['k-total','total']]){$(id).textContent=signed(d[key]);$(id).className='number '+signClass(d[key]);}
+ $('finding').textContent="With these assumptions, poorer consumers' average surplus "+phrase(d.poorCS)+", richer consumers' average surplus "+phrase(d.richCS)+", and total consumer surplus "+phrase(d.cs)+'. Net total surplus '+phrase(d.total)+'.';
+ const changes=result.base.rows.map((r,i)=>({...r,change:result.segmented.rows[i].u-r.u}));
+ const max=Math.max(1e-12,...changes.map(r=>Math.abs(r.change)));
+ $('distribution-bars').innerHTML=changes.map(r=>{
+  const length=50*Math.abs(r.change)/max,left=r.change<0?50-length:50;
+  return '<div class="bar-row"><span>'+r.label+(r.mass<1e-12?' (absent)':'')+'</span><div class="track" aria-hidden="true"><span class="bar '+(r.change<0?'loss':'')+'" data-value="'+r.change+'" style="left:'+left+'%;width:'+length+'%"></span></div><span class="bar-value '+signClass(r.change)+'">'+signed(r.change)+'</span></div>';
+ }).join('');
+ $('low-type-note').textContent=state.mode==='screening'?"In this screening specification, low-valuation buyers keep zero surplus: any extra quality is paid for. Changes in group consumer surplus come from high-valuation buyers' information rents.":'A low price can bring low-valuation buyers into the market while leaving them zero surplus; high-valuation buyers gain when they also get that lower price.';
+ $('accounting-body').innerHTML=rows().map(([label,key])=>'<tr><th scope="row">'+label+'</th><td>'+(key==='trade'?(result.base[key]*100).toFixed(1)+'%':fmt(result.base[key]))+'</td><td>'+(key==='trade'?(result.segmented[key]*100).toFixed(1)+'%':fmt(result.segmented[key]))+'</td><td class="'+(key==='admin'?'neutral':signClass(d[key]))+'">'+(key==='trade'?signed(d[key]*100)+' pp':signed(d[key]))+'</td></tr>').join('');
+ $('weighted-result').textContent='With weight '+state.poorWeight.toFixed(2)+' on poorer consumers and '+state.profitWeight.toFixed(2)+' on profit, the weighted criterion changes by '+signed(d.weighted)+' per person ('+fmt(result.base.weighted)+' → '+fmt(result.segmented.weighted)+').';
+ const menus=[{...result.pooled,label:'One pooled menu',mass:1},...result.segments];
+ $('menu-body').innerHTML=menus.map(m=>'<tr><th scope="row">'+m.label+'<small style="display:block;color:var(--muted)">'+pct(m.mass)+' of people</small></th><td>'+pct(m.h)+'</td><td>'+fmt(m.low.q)+' / '+fmt(m.low.t)+'</td><td>'+fmt(m.high.q)+' / '+fmt(m.high.t)+'</td></tr>').join('');
+ $('menu-explanation').textContent='The two income-label menus replace the pooled menu. Their high-value shares are computed from the population and label accuracy. '+(state.accuracy<1?'A label can contain both income groups; the distribution chart averages over this assignment.':'With perfect accuracy, the two labels correspond exactly to the poorer and richer groups.');
+ drawSensitivity();
+}
+$('controls').addEventListener('submit',e=>e.preventDefault());
+$('controls').addEventListener('input',e=>{
+ if(!keys.includes(e.target.id))return;
+ state=M.normalize({...state,[e.target.id]:e.target.value});remember();render();$('status').textContent='';
+});
+$('controls').addEventListener('reset',e=>{e.preventDefault();state={...M.defaults};remember();render();$('status').textContent='Default scenario restored.';});
+$('sweep').addEventListener('change',drawSensitivity);
+for(const button of document.querySelectorAll('[data-preset]'))button.addEventListener('click',()=>{
+ const presets={original:{},equal:{poorHigh:0.45,richHigh:0.45},reverse:{poorHigh:0.65,richHigh:0.25},access:{mode:'fixed',share:0.5,poorHigh:0.2,richHigh:0.8}};
+ state=M.normalize({...M.defaults,...presets[button.dataset.preset]});remember();render();$('status').textContent=button.textContent+' loaded.';
+});
+$('share-scenario').addEventListener('click',async()=>{
+ const url=scenarioURL();url.hash='results';
+ const link=$('share-fallback');link.hidden=false;link.value=url.href;
+ try{await navigator.clipboard.writeText(url.href);$('status').textContent='Scenario link copied.';}
+ catch{const input=$('share-fallback');input.hidden=false;input.value=url.href;input.focus();input.select();$('status').textContent='Copy the selected scenario link below.';}
+});
+$('download').addEventListener('click',()=>{
+ const lines=[['OpportunityCard model explorer','Version 1; illustrative model units'],['Scenario',scenarioURL().href],[],['Assumption','Value'],...keys.map(k=>[k,state[k]]),[],['Measure','Pooled','Income labels','Change','Units'],...rows().map(([label,key])=>[label,result.base[key],result.segmented[key],result.delta[key],key==='trade'?'population fraction':'model units']),['Weighted criterion',result.base.weighted,result.segmented.weighted,result.delta.weighted,'model units / person'],[],['Type','Population share','Pooled surplus','Income-label surplus','Change per type member'],...result.base.rows.map((r,i)=>[r.label,r.mass,r.u,result.segmented.rows[i].u,result.segmented.rows[i].u-r.u])];
+ const csv=lines.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='opportunitycard-scenario.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+ $('status').textContent='Scenario and results downloaded.';
+});
+let pending;window.addEventListener('resize',()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(drawSensitivity);});
+render();if(unknownVersion)$('status').textContent='Unknown scenario version; current defaults are shown.';
+})();
+
+</script>
+</body></html>

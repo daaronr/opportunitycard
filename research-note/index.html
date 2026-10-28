@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The OpportunityCard, ten years on</title>
+<meta name="description" content="A reassessment and research agenda for voluntary, income-verified discounts and third-degree price discrimination.">
+<style>
+  :root {
+    --bg:#fafaf7; --ink:#202925; --muted:#59675f; --accent:#17654e; --secondary:#8a4a2c;
+    --rule:#d5ddd7; --note:#eef3ef; --surface:#fff;
+    --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark) {
+    :root { --bg:#141d19; --ink:#e6ebe7; --muted:#abb8b0; --accent:#82c9ad; --secondary:#e2a07e; --rule:#314139; --note:#1c2822; --surface:#18221e; }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:1.06rem/1.65 var(--serif); }
+  a { color:var(--accent); text-decoration-thickness:1px; text-underline-offset:3px; }
+  a:hover { text-decoration-thickness:2px; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:2px; }
+  .skip { position:absolute; left:-9999px; top:.5rem; z-index:10; padding:.6rem .8rem; background:var(--surface); font-family:var(--sans); }
+  .skip:focus { left:.5rem; }
+  main { max-width:47rem; margin:0 auto; padding:2.4rem 1.25rem 5rem; }
+  .project-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1rem; margin:0 0 3rem; padding-bottom:.8rem; border-bottom:1px solid var(--rule); color:var(--muted); font:600 .8rem/1.4 var(--sans); }
+  .project-nav a { color:var(--muted); }
+  .eyebrow { margin:0 0 .8rem; color:var(--accent); font:700 .72rem/1.4 var(--sans); letter-spacing:.1em; text-transform:uppercase; }
+  h1 { max-width:18ch; margin:0 0 .7rem; font-size:clamp(2.25rem,7vw,3.35rem); line-height:1.06; font-weight:700; text-wrap:balance; }
+  .standfirst { max-width:39rem; margin:0 0 1.3rem; color:var(--muted); font-size:1.25rem; line-height:1.5; }
+  .draftnote { margin:0 0 1.25rem; color:var(--muted); font-size:.9rem; }
+  .annotation-signpost { margin:0 0 2.4rem; padding:.9rem 1rem; border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--note); color:var(--muted); font-size:.95rem; }
+  .annotation-signpost strong { color:var(--ink); }
+  h2 { margin:3.2rem 0 .85rem; font-size:1.55rem; line-height:1.2; text-wrap:balance; }
+  h2::before { content:""; display:block; width:2.4rem; margin-bottom:.9rem; border-top:2px solid var(--accent); }
+  h3 { margin:2rem 0 .55rem; font-size:1.15rem; line-height:1.3; }
+  p { margin:0 0 1.05rem; }
+  ul, ol { margin:0 0 1.1rem; padding-left:1.35rem; }
+  li { margin-bottom:.55rem; }
+  .summary { margin:0 0 2.7rem; padding:1.3rem 1.4rem; border-top:3px solid var(--accent); border-bottom:1px solid var(--rule); background:var(--surface); }
+  .summary h2 { margin:0 0 .75rem; font-size:1.25rem; }
+  .summary h2::before { display:none; }
+  .summary ul { margin-bottom:0; }
+  .contents { display:flex; flex-wrap:wrap; gap:.45rem 1rem; margin:1.1rem 0 0; padding-top:.85rem; border-top:1px solid var(--rule); font:600 .82rem/1.4 var(--sans); }
+  .contents span { color:var(--muted); font-weight:500; }
+  details.evidence { margin:1.1rem 0 1.5rem; border:1px solid var(--rule); background:var(--surface); }
+  details.evidence summary { cursor:pointer; padding:.8rem 2.7rem .8rem 1rem; color:var(--accent); font:700 .86rem/1.4 var(--sans); }
+  details.evidence > div { padding:0 1rem 1rem; color:var(--muted); font-size:.94rem; }
+  details.evidence p:last-child, details.evidence ul:last-child { margin-bottom:0; }
+  .workstreams { margin:1.3rem 0; border-top:1px solid var(--rule); }
+  .workstream { display:grid; grid-template-columns:7.5rem 1fr; gap:1rem; padding:1.05rem 0; border-bottom:1px solid var(--rule); }
+  .workstream-label { padding-top:.15rem; color:var(--secondary); font:700 .72rem/1.35 var(--sans); letter-spacing:.07em; text-transform:uppercase; }
+  .workstream p { margin:0; }
+  .workstream strong { display:block; margin-bottom:.2rem; }
+  .principles { counter-reset:principle; list-style:none; padding:0; border-top:1px solid var(--rule); }
+  .principles li { position:relative; padding:1rem 0 1rem 2.8rem; border-bottom:1px solid var(--rule); }
+  .principles li::before { counter-increment:principle; content:counter(principle, decimal-leading-zero); position:absolute; left:0; top:1.18rem; color:var(--accent); font:700 .75rem/1 var(--sans); }
+  .principles strong { display:block; margin-bottom:.15rem; }
+  .callout { margin:1.5rem 0; padding:1rem 1.1rem; border-left:3px solid var(--secondary); background:var(--note); }
+  .callout p:last-child { margin-bottom:0; }
+  .technical-link { display:block; margin:1.4rem 0; padding:1rem 1.1rem; border:1px solid var(--rule); background:var(--surface); font-family:var(--sans); }
+  .technical-link strong { display:block; margin-bottom:.2rem; color:var(--ink); }
+  .technical-link span { display:block; color:var(--muted); font-size:.9rem; }
+  .small { color:var(--muted); font-size:.92rem; }
+  .refs { margin-top:3rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--muted); font-size:.92rem; }
+  @media (max-width:560px) {
+    main { padding-top:1.5rem; }
+    .project-nav { margin-bottom:2.2rem; }
+    .workstream { grid-template-columns:1fr; gap:.3rem; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+<!-- discoverability tags added by seo_kit.py -->
+<link rel="canonical" href="https://opportunitycard-ten-years-on.netlify.app/">
+<meta property="og:title" content="The OpportunityCard, ten years on">
+<meta property="og:description" content="A reassessment and research agenda for voluntary, income-verified discounts and third-degree price discrimination.">
+<meta property="og:url" content="https://opportunitycard-ten-years-on.netlify.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "The OpportunityCard, ten years on", "url": "https://opportunitycard-ten-years-on.netlify.app/", "author": {"@type": "Person", "name": "David Reinstein", "url": "https://www.davidreinstein.org/"}, "description": "A reassessment and research agenda for voluntary, income-verified discounts and third-degree price discrimination."}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to article</a>
+<main id="content">
+  <nav class="project-nav" aria-label="OpportunityCard pages"><a href="https://daaronr.github.io/opportunitycard/">OpportunityCard: all papers and posts</a><a href="/technical/">Technical appendix</a><a href="/model/">Interactive model</a></nav>
+  <p class="eyebrow">Public working note · revised 10 July 2026</p>
+  <h1>The OpportunityCard, ten years on</h1>
+  <p class="standfirst">A proposal for voluntary, income-verified discounts, and a research agenda on third-degree price discrimination.</p>
+  <p class="draftnote">I worked on this from roughly 2008 to 2016. The 2026 update uses AI-assisted search, but I have checked and linked the substantive claims. The proposal has not been tested.</p>
+  <div class="annotation-signpost"><strong>Inline comments are open.</strong> Select a passage, or open the Hypothes.is panel at the right edge, to leave a correction, objection, or source.</div>
+
+  <section class="summary" aria-labelledby="short-version">
+    <h2 id="short-version">Current assessment</h2>
+    <ul>
+      <li><strong>The policy:</strong> let a person prove eligibility for a lower price without giving the seller tax records or a detailed income history.</li>
+      <li><strong>What is established:</strong> governments and firms can run consent-based eligibility checks, and related discounts already exist.</li>
+      <li><strong>What is not established:</strong> whether a broader scheme would expand trade, reduce screening distortions, and help low-income consumers after firms adjust their other prices and products.</li>
+      <li><strong>My view:</strong> first write down the remaining theoretical problem and audit the available administrative data. A general rollout is not warranted by the evidence we have.</li>
+    </ul>
+    <a class="technical-link" href="/model/"><strong>Explore the income-pricing model</strong><span>Compare pooled and income-based offers, change the assumptions, and inspect consumer surplus, product quality, profit and welfare. Includes price-and-quality menus and a fixed-product comparison.</span></a>
+
+    <nav class="contents" aria-label="On this page"><span>Jump to:</span> <a href="#proposal">proposal</a> <a href="#evidence">evidence</a> <a href="#research">research agenda</a> <a href="#design">rules</a> <a href="#advance">next steps</a></nav>
+  </section>
+
+  <section id="proposal">
+    <h2>The proposal</h2>
+    <p>In a <a href="https://theconversation.com/should-we-help-companies-tailor-prices-to-your-wage-packet-47719">2015 Conversation article</a>, I proposed an "OpportunityCard." A government or other trusted verifier would confirm that a customer was below an income threshold. The seller would receive a yes-or-no eligibility signal and could offer a posted discount.</p>
+    <p>This is a form of <strong>third-degree price discrimination</strong> (3DPD): a seller offers different prices to observable groups. Firms already use cruder groups such as age, student status, location, and purchase history. They also use <strong>second-degree price discrimination</strong> (2DPD): menus of quantities or qualities designed to make customers sort themselves.</p>
+    <p>The interaction matters. A seller that cannot observe willingness to pay may deliberately make the cheaper version worse, or attach time and hassle costs to a discount, so that high-value buyers do not take it. A verified income group may let the seller reduce some of that distortion. But it can also let the seller extract more surplus, exclude some customers, or alter the standard price. There is no general welfare result.</p>
+    <p>The original paper and model are in an <a href="https://repository.essex.ac.uk/15616/">Essex Economics discussion paper</a> and the project archive. The old model's main mechanism remains relevant, but the claim to theoretical novelty does not: recent work now studies 2DPD and 3DPD together much more generally.</p>
+    <details class="evidence">
+      <summary>Plain-language example: why 2DPD and 3DPD interact</summary>
+      <div>
+        <p>Suppose a firm sells a basic and a premium version. Without an observable group, it may degrade the basic version to keep high-value customers on the premium product. If low-income status can be verified, the firm can offer a separate menu to that group. The basic product for that group may improve, and some high-value low-income customers may gain information rent. The corresponding menu for the higher-income group may become less generous. Which effect dominates depends on demand, costs, group composition, and the policy constraint placed on the firm.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="evidence">
+    <h2>What the evidence currently says</h2>
+
+    <h3>Eligibility can be checked without sharing an income file</h3>
+    <p>The UK's Department for Work and Pensions lets participating broadband providers verify benefit eligibility, with the customer's consent. The provider receives a limited confirmation rather than the claimant's benefit record. The EU Digital Identity Wallet framework is also designed around verified attributes and selective disclosure.</p>
+    <p>This addresses the paperwork problem. It does not settle governance, appeals, data retention, take-up, or stigma.</p>
+    <details class="evidence">
+      <summary>Sources and qualifications</summary>
+      <div>
+        <ul>
+          <li><a href="https://www.gov.uk/government/news/easier-for-sky-customers-to-get-cheaper-internet-thanks-to-dwp-scheme">DWP's entitlement checker</a> verifies qualifying-benefit status with claimant consent.</li>
+          <li>The <a href="https://digital-strategy.ec.europa.eu/en/policies/eudi-regulation">EU Digital Identity framework</a> requires member states to provide wallets by the end of 2026. The proposed retail use here remains hypothetical.</li>
+          <li>Evidence on benefit take-up shows that information, administrative burden, and social visibility can all matter. See <a href="https://www.aeaweb.org/articles?id=10.1257/aer.20121493">Bhargava and Manoli (2015)</a> and <a href="https://www.sciencedirect.com/science/article/pii/S0047272718302068">Friedrichsen, König, and Schmacker (2018)</a>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <h3>Related schemes show delivery, not a general welfare gain</h3>
+    <p>US EBT cardholders can receive discounted commercial memberships and reduced museum admission. UK telecom providers offer social tariffs. Brazil automatically matches eligible households to a regulated electricity tariff. These programs differ in who pays, whether participation is voluntary for firms, and whether the product is regulated.</p>
+    <p>They show that eligibility-based prices can operate at scale. They do not tell us what would happen across ordinary retail markets. UK take-up is also low: Ofcom reports 532,000 social-tariff customers in June 2025, or 8.6% of a conservative proxy for eligible households.</p>
+    <details class="evidence">
+      <summary>Program evidence</summary>
+      <div>
+        <ul>
+          <li><a href="https://museums4all.org/for-museums/">Museums for All</a> reports more than 1,600 participating institutions.</li>
+          <li><a href="https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/pricing/2025/pricing-and-consumer-engagement-report.pdf">Ofcom's 2026 pricing report</a> documents social-tariff availability, prices, awareness, and take-up.</li>
+          <li>Brazil's regulator describes the <a href="https://www.gov.br/aneel/pt-br/assuntos/noticias/2022/tarifa-social-cadastramento-automatico-podera-beneficiar-mais-11-3-milhoes-de-familias">January 2022 automatic-enrollment rule</a> and the administrative matching process.</li>
+        </ul>
+      </div>
+    </details>
+
+    <h3>The empirical and theoretical results are mixed</h3>
+    <p><a href="https://academic.oup.com/qje/article/134/4/2011/5523148">DellaVigna and Gentzkow</a> find that major US retailers price nearly uniformly across areas and estimate that this can raise prices paid by poorer households relative to flexible local pricing. <a href="https://www.journals.uchicago.edu/doi/10.1086/720793">Dubé and Misra</a> find that personalized pricing increased profit and lowered prices for more than 60% of customers in one field setting, while reducing aggregate consumer surplus. <a href="https://academic.oup.com/restud/article/90/3/1228/6651855">Fillmore's study of FAFSA-based college pricing</a> finds redistribution toward low-income students on average, but harm to roughly one-third of them.</p>
+    <p>The theory is similarly conditional. Market segmentation can produce many different divisions of surplus. Voluntary disclosure can help consumers under some disclosure technologies and market structures. Once firms can vary quality as well as price, the relevant demand and cost elasticities become central.</p>
+    <a class="technical-link" href="/technical/#literature"><strong>Technical appendix: relation to the literature</strong><span>What the recent papers establish, what the original model added, and which extensions appear to remain open.</span></a>
+  </section>
+
+  <section id="research">
+    <h2>A narrower research agenda</h2>
+    <p>I would separate four questions that the earlier project sometimes ran together.</p>
+    <div class="workstreams">
+      <div class="workstream">
+        <div class="workstream-label">Theory</div>
+        <p><strong>Income-targeted segmentation with a government objective.</strong> Start from the recent screening-and-segmentation models. Add a noisy income signal, social weights that vary with income, voluntary disclosure, and a discount-only rule. Then ask how coarse the credential should be and who gains within each income group.</p>
+      </div>
+      <div class="workstream">
+        <div class="workstream-label">Existing policies</div>
+        <p><strong>Estimate the effect of lower application and verification costs.</strong> The UK provider adoption of the DWP checker and Brazil's 2022 automatic-enrollment reform are potential settings. Both need a data and identification audit before being described as natural experiments.</p>
+      </div>
+      <div class="workstream">
+        <div class="workstream-label">Field test</div>
+        <p><strong>Compare a verified discount with realistic alternatives.</strong> A merchant-level trial should compare the credential with an untargeted promotion and an equivalent voucher or cash benefit. It must measure the standard price, product quality, purchases by ineligible customers, take-up, resale, and merchant profit.</p>
+      </div>
+      <div class="workstream">
+        <div class="workstream-label">Policy</div>
+        <p><strong>Define a narrow safe harbor.</strong> Consumer-protection rules could permit verified, consented discounts from a public standard price while prohibiting personalized markups, retention of the eligibility signal, and use for credit or advertising.</p>
+      </div>
+    </div>
+    <a class="technical-link" href="/technical/#empirics"><strong>Technical appendix: model and empirical designs</strong><span>Notation, proposed estimands, data requirements, identifying assumptions, and the main threats to each design.</span></a>
+  </section>
+
+  <section id="design">
+    <h2>Rules I would impose</h2>
+    <ol class="principles">
+      <li><strong>Discounts from a public standard price.</strong> The credential cannot be used to raise a person's price.</li>
+      <li><strong>Eligibility, not income.</strong> The seller receives a time-limited yes-or-no token for a stated discount category.</li>
+      <li><strong>No retention or secondary use.</strong> The signal cannot feed advertising, credit, product steering, or later pricing.</li>
+      <li><strong>Easy receipt, optional disclosure.</strong> Eligibility should not require a fresh application at every firm, but presenting the credential remains the customer's choice.</li>
+      <li><strong>Measure firm responses.</strong> A pilot must track the standard price, quality, availability, and effects on customers who do not qualify.</li>
+      <li><strong>Pre-set stopping rules.</strong> End the trial if eligible customers are worse off, standard prices rise materially, privacy protections fail, or administration is too costly.</li>
+    </ol>
+    <div class="callout"><p><strong>Cash is the comparison, not the enemy.</strong> Cash is more flexible for recipients and may be simpler. The case for an OpportunityCard depends on showing additional trade or a reduction in costly screening, not merely relabeling a transfer.</p></div>
+  </section>
+
+  <section id="advance">
+    <h2>How I would proceed</h2>
+    <ol>
+      <li><strong>Write a short technical note.</strong> State the model above, map it to the 2022–26 literature, and ask a few relevant theorists whether the proposed extensions are actually new. Do this before presenting the old model as a contribution.</li>
+      <li><strong>Audit the UK and Brazil data.</strong> Produce a brief feasibility memo covering units, dates, denominators, provider or distributor identifiers, outcomes, and access restrictions. The result may be that neither setting identifies the effect cleanly.</li>
+      <li><strong>Prepare a two-page policy note.</strong> Focus only on the distinction between surveillance-based markups and consented eligibility discounts. Include draft safe-harbor language and the reasons for a discount-only rule.</li>
+      <li><strong>Seek one empirical partner.</strong> A regulator, provider, or merchant with transaction data is more valuable than a large public launch. Pre-register the analysis before any pilot.</li>
+    </ol>
+    <p>Promotion should follow that work. I would first circulate the technical note privately to researchers in information design, industrial organization, public economics, and the closest empirical papers. I would send the policy note separately to consumer-protection and digital-identity groups. A public article or forum post would make more sense after those checks, with the page serving as the stable reference rather than the argument itself.</p>
+    <details class="evidence">
+      <summary>Specific forms of help that would be useful</summary>
+      <div>
+        <ul>
+          <li>A theorist willing to say whether the proposed income, social-weight, and voluntary-disclosure extensions are already covered.</li>
+          <li>Access to provider-, distributor-, or customer-level data on eligibility checks, take-up, prices, and retention.</li>
+          <li>A regulator or consumer-law researcher willing to review a discount-only safe harbor.</li>
+          <li>A firm willing to discuss a small trial without using the eligibility signal for any other purpose.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <footer class="refs">
+    <p><strong>Comments:</strong> annotate this page with Hypothes.is or <a href="mailto:daaronr@gmail.com?subject=OpportunityCard%20comments">email me</a>. I can share the organized project archive and help scope a serious extension or empirical study.</p>
+    <p class="small">Original work: <a href="https://theconversation.com/should-we-help-companies-tailor-prices-to-your-wage-packet-47719">The Conversation (2015)</a> · <a href="https://repository.essex.ac.uk/15616/">Essex Economics Discussion Paper 771</a> · <a href="/technical/">technical appendix (2026)</a> · <a href="https://daaronr.github.io/opportunitycard/">all papers, posts and discussion</a>. No private correspondence or reviewer identities from the archive are used here.</p>
+    <p class="small"><a href="https://projects.davidreinstein.org/">More projects by David Reinstein</a></p>
+  </footer>
+</main>
+<script src="https://hypothes.is/embed.js" async></script>
+</body>
+</html>
