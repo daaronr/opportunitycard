@@ -1,0 +1,8 @@
+details.engage { font: .94rem/1.5 var(--sans); border:0; border-block:1px solid var(--rule); margin:1rem 0; background:transparent; }
+details.engage summary { padding:.7rem 0; color:var(--accent,var(--green)); font:600 .91rem/1.45 var(--sans); cursor:pointer; }
+details.engage > div { padding:0 0 .55rem; }
+details.engage p { margin:.4rem 0; font: .94rem/1.5 var(--sans); }
+.share-time, .clip .share-time { margin:.2rem 0 .65rem; font: .85rem/1.4 var(--sans); color:var(--muted); }
+.clip .share-time { margin-left:1rem; }
+.share-controls button, .share-time button { color:var(--accent,var(--green)); font:inherit; background:none; padding:.2rem 0; text-decoration:underline; text-underline-offset:3px; border:0; cursor:pointer; }
+.share-time input, .share-controls input { max-width:100%; width:100%; font:inherit; }

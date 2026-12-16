@@ -1,0 +1,16 @@
+main { max-width:50rem; }
+.formula { font-variant-numeric:tabular-nums; font-size:1.08rem; background:var(--note); color:var(--ink); padding:.85rem; border-left:2px solid var(--accent); }
+.literature { list-style:none; padding:0; }
+.literature li { padding:1rem 0; border-top:1px solid var(--rule); }
+.literature cite { font-style:normal; display:block; font-weight:600; }
+.tag { display:block; font:600 .84rem/1.4 var(--sans); color:var(--secondary); margin:.25rem 0; }
+.design-grid { display:grid; grid-template-columns:9rem 1fr; gap:.6rem; }
+dt { font:600 .9rem/1.5 var(--sans); color:var(--secondary); }
+dd { margin:0; }
+@media (max-width:580px) {
+  .design-grid { display:block; }
+  dt { margin-top:.6rem; }
+  th,td { font-size:.81rem; padding:.5rem .12rem; }
+  details:not(.clip) > div { padding-inline:.6rem; }
+  #people td { min-width:2rem; }
+}

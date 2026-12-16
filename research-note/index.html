@@ -3,222 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The OpportunityCard, ten years on</title>
-<meta name="description" content="A reassessment and research agenda for voluntary, income-verified discounts and third-degree price discrimination.">
-<style>
-  :root {
-    --bg:#fafaf7; --ink:#202925; --muted:#59675f; --accent:#17654e; --secondary:#8a4a2c;
-    --rule:#d5ddd7; --note:#eef3ef; --surface:#fff;
-    --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  }
-  @media (prefers-color-scheme:dark) {
-    :root { --bg:#141d19; --ink:#e6ebe7; --muted:#abb8b0; --accent:#82c9ad; --secondary:#e2a07e; --rule:#314139; --note:#1c2822; --surface:#18221e; }
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:1.06rem/1.65 var(--serif); }
-  a { color:var(--accent); text-decoration-thickness:1px; text-underline-offset:3px; }
-  a:hover { text-decoration-thickness:2px; }
-  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:2px; }
-  .skip { position:absolute; left:-9999px; top:.5rem; z-index:10; padding:.6rem .8rem; background:var(--surface); font-family:var(--sans); }
-  .skip:focus { left:.5rem; }
-  main { max-width:47rem; margin:0 auto; padding:2.4rem 1.25rem 5rem; }
-  .project-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1rem; margin:0 0 3rem; padding-bottom:.8rem; border-bottom:1px solid var(--rule); color:var(--muted); font:600 .8rem/1.4 var(--sans); }
-  .project-nav a { color:var(--muted); }
-  .eyebrow { margin:0 0 .8rem; color:var(--accent); font:700 .72rem/1.4 var(--sans); letter-spacing:.1em; text-transform:uppercase; }
-  h1 { max-width:18ch; margin:0 0 .7rem; font-size:clamp(2.25rem,7vw,3.35rem); line-height:1.06; font-weight:700; text-wrap:balance; }
-  .standfirst { max-width:39rem; margin:0 0 1.3rem; color:var(--muted); font-size:1.25rem; line-height:1.5; }
-  .draftnote { margin:0 0 1.25rem; color:var(--muted); font-size:.9rem; }
-  .annotation-signpost { margin:0 0 2.4rem; padding:.9rem 1rem; border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--note); color:var(--muted); font-size:.95rem; }
-  .annotation-signpost strong { color:var(--ink); }
-  h2 { margin:3.2rem 0 .85rem; font-size:1.55rem; line-height:1.2; text-wrap:balance; }
-  h2::before { content:""; display:block; width:2.4rem; margin-bottom:.9rem; border-top:2px solid var(--accent); }
-  h3 { margin:2rem 0 .55rem; font-size:1.15rem; line-height:1.3; }
-  p { margin:0 0 1.05rem; }
-  ul, ol { margin:0 0 1.1rem; padding-left:1.35rem; }
-  li { margin-bottom:.55rem; }
-  .summary { margin:0 0 2.7rem; padding:1.3rem 1.4rem; border-top:3px solid var(--accent); border-bottom:1px solid var(--rule); background:var(--surface); }
-  .summary h2 { margin:0 0 .75rem; font-size:1.25rem; }
-  .summary h2::before { display:none; }
-  .summary ul { margin-bottom:0; }
-  .contents { display:flex; flex-wrap:wrap; gap:.45rem 1rem; margin:1.1rem 0 0; padding-top:.85rem; border-top:1px solid var(--rule); font:600 .82rem/1.4 var(--sans); }
-  .contents span { color:var(--muted); font-weight:500; }
-  details.evidence { margin:1.1rem 0 1.5rem; border:1px solid var(--rule); background:var(--surface); }
-  details.evidence summary { cursor:pointer; padding:.8rem 2.7rem .8rem 1rem; color:var(--accent); font:700 .86rem/1.4 var(--sans); }
-  details.evidence > div { padding:0 1rem 1rem; color:var(--muted); font-size:.94rem; }
-  details.evidence p:last-child, details.evidence ul:last-child { margin-bottom:0; }
-  .workstreams { margin:1.3rem 0; border-top:1px solid var(--rule); }
-  .workstream { display:grid; grid-template-columns:7.5rem 1fr; gap:1rem; padding:1.05rem 0; border-bottom:1px solid var(--rule); }
-  .workstream-label { padding-top:.15rem; color:var(--secondary); font:700 .72rem/1.35 var(--sans); letter-spacing:.07em; text-transform:uppercase; }
-  .workstream p { margin:0; }
-  .workstream strong { display:block; margin-bottom:.2rem; }
-  .principles { counter-reset:principle; list-style:none; padding:0; border-top:1px solid var(--rule); }
-  .principles li { position:relative; padding:1rem 0 1rem 2.8rem; border-bottom:1px solid var(--rule); }
-  .principles li::before { counter-increment:principle; content:counter(principle, decimal-leading-zero); position:absolute; left:0; top:1.18rem; color:var(--accent); font:700 .75rem/1 var(--sans); }
-  .principles strong { display:block; margin-bottom:.15rem; }
-  .callout { margin:1.5rem 0; padding:1rem 1.1rem; border-left:3px solid var(--secondary); background:var(--note); }
-  .callout p:last-child { margin-bottom:0; }
-  .technical-link { display:block; margin:1.4rem 0; padding:1rem 1.1rem; border:1px solid var(--rule); background:var(--surface); font-family:var(--sans); }
-  .technical-link strong { display:block; margin-bottom:.2rem; color:var(--ink); }
-  .technical-link span { display:block; color:var(--muted); font-size:.9rem; }
-  .small { color:var(--muted); font-size:.92rem; }
-  .refs { margin-top:3rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--muted); font-size:.92rem; }
-  @media (max-width:560px) {
-    main { padding-top:1.5rem; }
-    .project-nav { margin-bottom:2.2rem; }
-    .workstream { grid-template-columns:1fr; gap:.3rem; }
-  }
-  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-</style>
-<!-- discoverability tags added by seo_kit.py -->
+<title>OpportunityCard | Who gains from an income discount?</title>
+<meta name="description" content="How voluntary discounts might affect low-income customers, other buyers, businesses and taxpayers. A worked cinema example, audio discussion, evidence and trial design.">
+<link rel="stylesheet" href="/note.css">
 <link rel="canonical" href="https://opportunitycard-ten-years-on.netlify.app/">
-<meta property="og:title" content="The OpportunityCard, ten years on">
-<meta property="og:description" content="A reassessment and research agenda for voluntary, income-verified discounts and third-degree price discrimination.">
+<meta property="og:title" content="OpportunityCard | Who gains from an income discount?">
+<meta property="og:description" content="How voluntary discounts might affect low-income customers, other buyers, businesses and taxpayers. A worked cinema example, audio discussion, evidence and trial design.">
 <meta property="og:url" content="https://opportunitycard-ten-years-on.netlify.app/">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "The OpportunityCard, ten years on", "url": "https://opportunitycard-ten-years-on.netlify.app/", "author": {"@type": "Person", "name": "David Reinstein", "url": "https://www.davidreinstein.org/"}, "description": "A reassessment and research agenda for voluntary, income-verified discounts and third-degree price discrimination."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"OpportunityCard | Who gains from an income discount?","headline":"OpportunityCard | Who gains from an income discount?","description":"How voluntary discounts might affect low-income customers, other buyers, businesses and taxpayers. A worked cinema example, audio discussion, evidence and trial design.","url":"https://opportunitycard-ten-years-on.netlify.app/","author":{"@type":"Person","name":"David Reinstein","url":"https://www.davidreinstein.org/"}}</script>
+<link rel="stylesheet" href="/engage.css">
 </head>
 <body>
-<a class="skip" href="#content">Skip to article</a>
+<a class="skip" href="#content">Skip to content</a>
 <main id="content">
-  <nav class="project-nav" aria-label="OpportunityCard pages"><a href="https://daaronr.github.io/opportunitycard/">OpportunityCard: all papers and posts</a><a href="/technical/">Technical appendix</a><a href="/model/">Interactive model</a></nav>
-  <p class="eyebrow">Public working note · revised 10 July 2026</p>
-  <h1>The OpportunityCard, ten years on</h1>
-  <p class="standfirst">A proposal for voluntary, income-verified discounts, and a research agenda on third-degree price discrimination.</p>
-  <p class="draftnote">I worked on this from roughly 2008 to 2016. The 2026 update uses AI-assisted search, but I have checked and linked the substantive claims. The proposal has not been tested.</p>
-  <div class="annotation-signpost"><strong>Inline comments are open.</strong> Select a passage, or open the Hypothes.is panel at the right edge, to leave a correction, objection, or source.</div>
+<nav class="project-nav" aria-label="OpportunityCard"><a href="/">Research note</a><a href="/listen/">Listen</a><a href="/technical/">Technical appendix</a><a href="/model/">Model</a><a href="https://daaronr.github.io/opportunitycard/">Papers and posts</a></nav>
 
-  <section class="summary" aria-labelledby="short-version">
-    <h2 id="short-version">Current assessment</h2>
-    <ul>
-      <li><strong>The policy:</strong> let a person prove eligibility for a lower price without giving the seller tax records or a detailed income history.</li>
-      <li><strong>What is established:</strong> governments and firms can run consent-based eligibility checks, and related discounts already exist.</li>
-      <li><strong>What is not established:</strong> whether a broader scheme would expand trade, reduce screening distortions, and help low-income consumers after firms adjust their other prices and products.</li>
-      <li><strong>My view:</strong> first write down the remaining theoretical problem and audit the available administrative data. A general rollout is not warranted by the evidence we have.</li>
-    </ul>
-    <a class="technical-link" href="/model/"><strong>Explore the income-pricing model</strong><span>Compare pooled and income-based offers, change the assumptions, and inspect consumer surplus, product quality, profit and welfare. Includes price-and-quality menus and a fixed-product comparison.</span></a>
+<p class="eyebrow">OpportunityCard · A proposal by David Reinstein</p>
+<h1>Who gains from an income discount?</h1>
+<p class="standfirst">The cinema has empty seats. You’d go if the ticket cost <span data-figure="concession">£6</span>. The cinema might happily take <span data-figure="concession">£6</span> from you, provided it could still get <span data-figure="ordinary">£10.50</span> from the people who’d come anyway.</p>
+<p>An <strong>OpportunityCard</strong> would let you show that you qualify for a cheaper ticket without handing over your financial records. The cinema would decide whether to offer the discount. You’d decide whether to show the card.</p>
+<p id="short-version"><strong>I’d start with a leisure center that already offers concessions.</strong> Try making them easier to claim, keep the old option open, and see who comes more often. A card accepted across town would make sense if it saved people enough trouble to justify running it.</p>
+<div class="episode" id="listen"><div><strong>Who gets the empty seat?</strong><span>AI discussion · 7:50</span></div><audio controls preload="metadata" aria-label="Full discussion, Who gets the empty seat?" src="/listen/opportunitycard.mp3"></audio><div><a href="/listen/opportunitycard.mp3" download>Download MP3</a><a href="/listen/">Chapters and transcript</a></div></div>
+<details class="engage">
+<summary>Comment with Hypothes.is, email or share</summary><div>
+<p>Select text to annotate with Hypothes.is. Check the group before posting. Public comments are visible to everyone.</p>
+<p><a data-sidebar href="https://hypothes.is/search?q=url%3Ahttps%3A%2F%2Fopportunitycard-ten-years-on.netlify.app%2F">Open Hypothes.is</a> · <a href="https://hypothes.is/search?q=url%3Ahttps%3A%2F%2Fopportunitycard-ten-years-on.netlify.app%2F">Read public notes</a></p>
+<p><a data-contact href="mailto:daaronr@gmail.com?subject=OpportunityCard%20%E2%80%93%20Research%20note&amp;body=https%3A%2F%2Fopportunitycard-ten-years-on.netlify.app%2F">Email David privately</a> · <a data-contact href="https://github.com/daaronr/opportunitycard/issues/new?title=OpportunityCard%20%E2%80%93%20Research%20note&amp;body=https%3A%2F%2Fopportunitycard-ten-years-on.netlify.app%2F">Start a public GitHub thread</a> · <a href="https://github.com/daaronr/opportunitycard/issues">Browse threads</a></p>
+<p class="share-controls" data-page="/"></p>
+</div></details>
+<nav class="contents" aria-label="In this note"><a href="#profit">Will it pay?</a><a href="#welfare">Who benefits?</a><a href="#visits">Calculator</a><a href="#prices">Price rises</a><a href="#evidence">Real examples</a><a href="#design">Using a card</a><a href="#advance">First trial</a></nav>
 
-    <nav class="contents" aria-label="On this page"><span>Jump to:</span> <a href="#proposal">proposal</a> <a href="#evidence">evidence</a> <a href="#research">research agenda</a> <a href="#design">rules</a> <a href="#advance">next steps</a></nav>
-  </section>
-
-  <section id="proposal">
-    <h2>The proposal</h2>
-    <p>In a <a href="https://theconversation.com/should-we-help-companies-tailor-prices-to-your-wage-packet-47719">2015 Conversation article</a>, I proposed an "OpportunityCard." A government or other trusted verifier would confirm that a customer was below an income threshold. The seller would receive a yes-or-no eligibility signal and could offer a posted discount.</p>
-    <p>This is a form of <strong>third-degree price discrimination</strong> (3DPD): a seller offers different prices to observable groups. Firms already use cruder groups such as age, student status, location, and purchase history. They also use <strong>second-degree price discrimination</strong> (2DPD): menus of quantities or qualities designed to make customers sort themselves.</p>
-    <p>The interaction matters. A seller that cannot observe willingness to pay may deliberately make the cheaper version worse, or attach time and hassle costs to a discount, so that high-value buyers do not take it. A verified income group may let the seller reduce some of that distortion. But it can also let the seller extract more surplus, exclude some customers, or alter the standard price. There is no general welfare result.</p>
-    <p>The original paper and model are in an <a href="https://repository.essex.ac.uk/15616/">Essex Economics discussion paper</a> and the project archive. The old model's main mechanism remains relevant, but the claim to theoretical novelty does not: recent work now studies 2DPD and 3DPD together much more generally.</p>
-    <details class="evidence">
-      <summary>Plain-language example: why 2DPD and 3DPD interact</summary>
-      <div>
-        <p>Suppose a firm sells a basic and a premium version. Without an observable group, it may degrade the basic version to keep high-value customers on the premium product. If low-income status can be verified, the firm can offer a separate menu to that group. The basic product for that group may improve, and some high-value low-income customers may gain information rent. The corresponding menu for the higher-income group may become less generous. Which effect dominates depends on demand, costs, group composition, and the policy constraint placed on the firm.</p>
-      </div>
-    </details>
-  </section>
-
-  <section id="evidence">
-    <h2>What the evidence currently says</h2>
-
-    <h3>Eligibility can be checked without sharing an income file</h3>
-    <p>The UK's Department for Work and Pensions lets participating broadband providers verify benefit eligibility, with the customer's consent. The provider receives a limited confirmation rather than the claimant's benefit record. The EU Digital Identity Wallet framework is also designed around verified attributes and selective disclosure.</p>
-    <p>This addresses the paperwork problem. It does not settle governance, appeals, data retention, take-up, or stigma.</p>
-    <details class="evidence">
-      <summary>Sources and qualifications</summary>
-      <div>
-        <ul>
-          <li><a href="https://www.gov.uk/government/news/easier-for-sky-customers-to-get-cheaper-internet-thanks-to-dwp-scheme">DWP's entitlement checker</a> verifies qualifying-benefit status with claimant consent.</li>
-          <li>The <a href="https://digital-strategy.ec.europa.eu/en/policies/eudi-regulation">EU Digital Identity framework</a> requires member states to provide wallets by the end of 2026. The proposed retail use here remains hypothetical.</li>
-          <li>Evidence on benefit take-up shows that information, administrative burden, and social visibility can all matter. See <a href="https://www.aeaweb.org/articles?id=10.1257/aer.20121493">Bhargava and Manoli (2015)</a> and <a href="https://www.sciencedirect.com/science/article/pii/S0047272718302068">Friedrichsen, König, and Schmacker (2018)</a>.</li>
-        </ul>
-      </div>
-    </details>
-
-    <h3>Related schemes show delivery, not a general welfare gain</h3>
-    <p>US EBT cardholders can receive discounted commercial memberships and reduced museum admission. UK telecom providers offer social tariffs. Brazil automatically matches eligible households to a regulated electricity tariff. These programs differ in who pays, whether participation is voluntary for firms, and whether the product is regulated.</p>
-    <p>They show that eligibility-based prices can operate at scale. They do not tell us what would happen across ordinary retail markets. UK take-up is also low: Ofcom reports 532,000 social-tariff customers in June 2025, or 8.6% of a conservative proxy for eligible households.</p>
-    <details class="evidence">
-      <summary>Program evidence</summary>
-      <div>
-        <ul>
-          <li><a href="https://museums4all.org/for-museums/">Museums for All</a> reports more than 1,600 participating institutions.</li>
-          <li><a href="https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/pricing/2025/pricing-and-consumer-engagement-report.pdf">Ofcom's 2026 pricing report</a> documents social-tariff availability, prices, awareness, and take-up.</li>
-          <li>Brazil's regulator describes the <a href="https://www.gov.br/aneel/pt-br/assuntos/noticias/2022/tarifa-social-cadastramento-automatico-podera-beneficiar-mais-11-3-milhoes-de-familias">January 2022 automatic-enrollment rule</a> and the administrative matching process.</li>
-        </ul>
-      </div>
-    </details>
-
-    <h3>The empirical and theoretical results are mixed</h3>
-    <p><a href="https://academic.oup.com/qje/article/134/4/2011/5523148">DellaVigna and Gentzkow</a> find that major US retailers price nearly uniformly across areas and estimate that this can raise prices paid by poorer households relative to flexible local pricing. <a href="https://www.journals.uchicago.edu/doi/10.1086/720793">Dubé and Misra</a> find that personalized pricing increased profit and lowered prices for more than 60% of customers in one field setting, while reducing aggregate consumer surplus. <a href="https://academic.oup.com/restud/article/90/3/1228/6651855">Fillmore's study of FAFSA-based college pricing</a> finds redistribution toward low-income students on average, but harm to roughly one-third of them.</p>
-    <p>The theory is similarly conditional. Market segmentation can produce many different divisions of surplus. Voluntary disclosure can help consumers under some disclosure technologies and market structures. Once firms can vary quality as well as price, the relevant demand and cost elasticities become central.</p>
-    <a class="technical-link" href="/technical/#literature"><strong>Technical appendix: relation to the literature</strong><span>What the recent papers establish, what the original model added, and which extensions appear to remain open.</span></a>
-  </section>
-
-  <section id="research">
-    <h2>A narrower research agenda</h2>
-    <p>I would separate four questions that the earlier project sometimes ran together.</p>
-    <div class="workstreams">
-      <div class="workstream">
-        <div class="workstream-label">Theory</div>
-        <p><strong>Income-targeted segmentation with a government objective.</strong> Start from the recent screening-and-segmentation models. Add a noisy income signal, social weights that vary with income, voluntary disclosure, and a discount-only rule. Then ask how coarse the credential should be and who gains within each income group.</p>
-      </div>
-      <div class="workstream">
-        <div class="workstream-label">Existing policies</div>
-        <p><strong>Estimate the effect of lower application and verification costs.</strong> The UK provider adoption of the DWP checker and Brazil's 2022 automatic-enrollment reform are potential settings. Both need a data and identification audit before being described as natural experiments.</p>
-      </div>
-      <div class="workstream">
-        <div class="workstream-label">Field test</div>
-        <p><strong>Compare a verified discount with realistic alternatives.</strong> A merchant-level trial should compare the credential with an untargeted promotion and an equivalent voucher or cash benefit. It must measure the standard price, product quality, purchases by ineligible customers, take-up, resale, and merchant profit.</p>
-      </div>
-      <div class="workstream">
-        <div class="workstream-label">Policy</div>
-        <p><strong>Define a narrow safe harbor.</strong> Consumer-protection rules could permit verified, consented discounts from a public standard price while prohibiting personalized markups, retention of the eligibility signal, and use for credit or advertising.</p>
-      </div>
-    </div>
-    <a class="technical-link" href="/technical/#empirics"><strong>Technical appendix: model and empirical designs</strong><span>Notation, proposed estimands, data requirements, identifying assumptions, and the main threats to each design.</span></a>
-  </section>
-
-  <section id="design">
-    <h2>Rules I would impose</h2>
-    <ol class="principles">
-      <li><strong>Discounts from a public standard price.</strong> The credential cannot be used to raise a person's price.</li>
-      <li><strong>Eligibility, not income.</strong> The seller receives a time-limited yes-or-no token for a stated discount category.</li>
-      <li><strong>No retention or secondary use.</strong> The signal cannot feed advertising, credit, product steering, or later pricing.</li>
-      <li><strong>Easy receipt, optional disclosure.</strong> Eligibility should not require a fresh application at every firm, but presenting the credential remains the customer's choice.</li>
-      <li><strong>Measure firm responses.</strong> A pilot must track the standard price, quality, availability, and effects on customers who do not qualify.</li>
-      <li><strong>Pre-set stopping rules.</strong> End the trial if eligible customers are worse off, standard prices rise materially, privacy protections fail, or administration is too costly.</li>
-    </ol>
-    <div class="callout"><p><strong>Cash is the comparison, not the enemy.</strong> Cash is more flexible for recipients and may be simpler. The case for an OpportunityCard depends on showing additional trade or a reduction in costly screening, not merely relabeling a transfer.</p></div>
-  </section>
-
-  <section id="advance">
-    <h2>How I would proceed</h2>
-    <ol>
-      <li><strong>Write a short technical note.</strong> State the model above, map it to the 2022–26 literature, and ask a few relevant theorists whether the proposed extensions are actually new. Do this before presenting the old model as a contribution.</li>
-      <li><strong>Audit the UK and Brazil data.</strong> Produce a brief feasibility memo covering units, dates, denominators, provider or distributor identifiers, outcomes, and access restrictions. The result may be that neither setting identifies the effect cleanly.</li>
-      <li><strong>Prepare a two-page policy note.</strong> Focus only on the distinction between surveillance-based markups and consented eligibility discounts. Include draft safe-harbor language and the reasons for a discount-only rule.</li>
-      <li><strong>Seek one empirical partner.</strong> A regulator, provider, or merchant with transaction data is more valuable than a large public launch. Pre-register the analysis before any pilot.</li>
-    </ol>
-    <p>Promotion should follow that work. I would first circulate the technical note privately to researchers in information design, industrial organization, public economics, and the closest empirical papers. I would send the policy note separately to consumer-protection and digital-identity groups. A public article or forum post would make more sense after those checks, with the page serving as the stable reference rather than the argument itself.</p>
-    <details class="evidence">
-      <summary>Specific forms of help that would be useful</summary>
-      <div>
-        <ul>
-          <li>A theorist willing to say whether the proposed income, social-weight, and voluntary-disclosure extensions are already covered.</li>
-          <li>Access to provider-, distributor-, or customer-level data on eligibility checks, take-up, prices, and retention.</li>
-          <li>A regulator or consumer-law researcher willing to review a discount-only safe harbor.</li>
-          <li>A firm willing to discuss a small trial without using the eligibility signal for any other purpose.</li>
-        </ul>
-      </div>
-    </details>
-  </section>
-
-  <footer class="refs">
-    <p><strong>Comments:</strong> annotate this page with Hypothes.is or <a href="mailto:daaronr@gmail.com?subject=OpportunityCard%20comments">email me</a>. I can share the organized project archive and help scope a serious extension or empirical study.</p>
-    <p class="small">Original work: <a href="https://theconversation.com/should-we-help-companies-tailor-prices-to-your-wage-packet-47719">The Conversation (2015)</a> · <a href="https://repository.essex.ac.uk/15616/">Essex Economics Discussion Paper 771</a> · <a href="/technical/">technical appendix (2026)</a> · <a href="https://daaronr.github.io/opportunitycard/">all papers, posts and discussion</a>. No private correspondence or reviewer identities from the archive are used here.</p>
-    <p class="small"><a href="https://projects.davidreinstein.org/">More projects by David Reinstein</a></p>
-  </footer>
+<section id="proposal">
+<h2>Why would a seller agree?</h2>
+<p>One way to fill empty seats is to make Tuesday cheap for everybody. But some people would have come on Friday at full price. Others have to work on Tuesday. The point of checking income is to see whether it does a better job of reaching people who would otherwise miss out.</p>
+<p>Low income is a rough clue. A film buff on a tight budget may already buy a ticket every week. A wealthy neighbor may barely be interested. A seller cares about how many people change their buying habits when the price changes.</p>
+<details class="clip"><summary>Listen · Would you take six pounds? <span>1:04</span></summary><audio controls preload="none" aria-label="Would you take six pounds?" src="/listen/seat.mp3"></audio><div><a href="/listen/#seat">Transcript</a> · <a href="/listen/seat.mp3" download>Download clip</a></div></details>
+<details><summary>How this relates to price discrimination</summary><div>
+<p>Economists call pricing by group <strong>third-degree price discrimination</strong>. A matinee, an inconvenient booking rule, or a stripped-down service can get people to sort themselves. This is <strong>second-degree price discrimination</strong> when the seller designs a menu to induce that sorting.</p>
+<p>An income discount could let the cinema relax an inconvenient restriction. It could also give the cinema a reason to scrap its cheap Tuesday. <a href="/technical/#old-model">The applied theory</a> shows when the benefit of better quality goes to customers who already buy the premium version.</p>
+</div></details>
+</section>
+<section id="profit">
+<h2>How many new visits would it take?</h2>
+<p>The <a href="https://www.davidleancinema.org.uk/ticket-prices/">David Lean Cinema in Croydon</a> lists <span data-figure="ordinary">£10.50</span> for adults and <span data-figure="concession">£6</span> for concessions, including people on certain benefits. Imagine a different cinema considering those prices. The costs and attendance below are assumptions.</p>
+<p>Suppose it costs <span data-figure="cost">£1.50</span> to serve an extra visitor. A new concession sale leaves <span data-figure="margin">£4.50</span>. Giving a concession to someone who would have paid full price costs the cinema <span data-figure="discount">£4.50</span>. <strong>It needs one extra visit per switch just to break even</strong> before paying to check eligibility. If someone switches from Friday, check whether the cinema resells the Friday seat.</p>
+<details class="clip"><summary>Listen · When would the cinema make money? <span>1:05</span></summary><audio controls preload="none" aria-label="When would the cinema make money?" src="/listen/profit.mp3"></audio><div><a href="/listen/#profit">Transcript</a> · <a href="/listen/profit.mp3" download>Download clip</a></div></details>
+</section>
+<section id="welfare">
+<h2>Who actually comes out ahead?</h2>
+<p>A regular visitor saves <span data-figure="discount">£4.50</span>. That saving matters. It's also money the cinema loses. Count pounds equally and the transfer cancels out. Give more weight to the income of a family struggling to pay the bills and the saving can justify a cost elsewhere.</p>
+<p>A new visitor who values the outing at <span data-figure="value">£8.50</span>, pays <span data-figure="concession">£6</span>, and spends <span data-figure="time">£0.50</span> worth of time claiming gets <span data-figure="newGain">£2</span> of benefit above the cost. The cinema keeps <span data-figure="margin">£4.50</span> after serving them. Together they gain <span data-figure="shared">£6.50</span>, assuming the seat would have stayed empty.</p>
+<p><strong>Who misses out?</strong> A household with no nearby cinema gets nothing. A shift worker may be unable to use a cheap session. A low-income family just above the cutoff might pay more or lose a seat. A council paying for the discount has less to spend on other services.</p>
+<details class="clip"><summary>Listen · Where did the saving go? <span>1:05</span></summary><audio controls preload="none" aria-label="Where did the saving go?" src="/listen/welfare.mp3"></audio><div><a href="/listen/#welfare">Transcript</a> · <a href="/listen/welfare.mp3" download>Download clip</a></div></details>
+<h3>Try a month of concession tickets</h3>
+<p>In this example, <span data-figure="n">40</span> of <span data-figure="N">100</span> discounted visits are new. The cinema loses <span data-figure="loss">£110</span>, yet the combined gain is <span data-figure="gain">£180</span>. A council payment of <span data-figure="perHead">£1.10</span> per ticket would cover that loss. What happens on a crowded night?</p>
+<form id="visits" class="calc" aria-label="Cinema example" hidden>
+<div class="actions"><button type="button" data-case="initial">Original case</button><button type="button" data-case="growth">More new visits</button><button type="button" data-case="crowd">Crowded night</button><button type="button" data-case="council">Council support</button></div>
+<label for="additional">Visits that would not have happened<output id="read-additional" for="additional"></output><input id="additional" type="range" min="0" max="100" step="1"></label>
+<label for="displaced">Full-price visits lost to crowding<output id="read-displaced" for="displaced"></output><input id="displaced" type="range" min="0" max="100" step="1"></label>
+<label for="subsidy">Council payment per discount (£)<output id="read-subsidy" for="subsidy"></output><input id="subsidy" type="range" min="0" max="4.5" step="0.1"></label>
+<label for="weight">Weight on card users’ gains<output id="read-weight" for="weight"></output><input id="weight" type="range" min="1" max="3" step="0.1"></label>
+<details><summary>Costs and time spent claiming</summary><div><label for="cost">Cost per extra visit (£)<output id="read-cost" for="cost"></output><input id="cost" type="range" min="0" max="6" step="0.5"></label>
+<label for="time">Claiming cost per ticket (£)<output id="read-time" for="time"></output><input id="time" type="range" min="0" max="4" step="0.5"></label>
+<label for="venue">Cinema setup and checks (£)<output id="read-venue" for="venue"></output><input id="venue" type="range" min="0" max="150" step="5"></label>
+<label for="publicCost">Public administration (£)<output id="read-publicCost" for="publicCost"></output><input id="publicCost" type="range" min="0" max="150" step="5"></label></div></details>
+<p class="small">Each pound gets equal weight at 1×. A higher weight gives extra importance to the gains of all card users. The cash amounts stay the same.</p>
+<div id="impact" aria-live="polite" aria-atomic="true">
+<table><caption>Changes per <span data-figure="N">100</span> concession tickets, compared with ordinary prices</caption><tbody><tr data-item="regulars"><th scope="row">Would have come anyway</th><td class="bars" aria-hidden="true"><div class="scale"><span></span></div></td><td></td></tr><tr data-item="newcomers"><th scope="row">New visitors</th><td class="bars" aria-hidden="true"><div class="scale"><span></span></div></td><td></td></tr><tr data-item="others"><th scope="row">Displaced visitors</th><td class="bars" aria-hidden="true"><div class="scale"><span></span></div></td><td></td></tr><tr data-item="profit"><th scope="row">Cinema profit</th><td class="bars" aria-hidden="true"><div class="scale"><span></span></div></td><td></td></tr><tr data-item="publicBalance"><th scope="row">Council budget</th><td class="bars" aria-hidden="true"><div class="scale"><span></span></div></td><td></td></tr></tbody><tfoot><tr data-item="total"><th scope="row">Total surplus</th><td class="bars" aria-hidden="true"><div class="scale"><span></span></div></td><td></td></tr><tr data-item="weighted"><th scope="row">Weighted surplus</th><td class="bars" aria-hidden="true"><div class="scale"><span></span></div></td><td></td></tr></tfoot></table>
+<p id="reading"></p><p class="small" id="range"></p>
+</div>
+</form>
+<noscript><p>The adjustable example requires JavaScript. The <a href="/technical/#ledger">worked calculation</a> also works without it.</p></noscript>
+<p class="small">The illustration holds prices and the number of claims fixed. It assumes displaced visitors each lose <span data-figure="lost">£2.50</span> above the ticket price, and no one switches venues. It ignores the cost of raising tax revenue. <a href="/technical/#ledger">Assumptions, bounds, and equations</a></p>
+<details class="engage">
+<summary>Discuss the assumptions</summary><div>
+<p>Select text to annotate with Hypothes.is. Check the group before posting. Public comments are visible to everyone.</p>
+<p><a data-sidebar href="https://hypothes.is/search?q=url%3Ahttps%3A%2F%2Fopportunitycard-ten-years-on.netlify.app%2F">Open Hypothes.is</a> · <a href="https://hypothes.is/search?q=url%3Ahttps%3A%2F%2Fopportunitycard-ten-years-on.netlify.app%2F">Read public notes</a></p>
+<p><a data-contact href="mailto:daaronr@gmail.com?subject=OpportunityCard%20%E2%80%93%20Cinema%20calculation&amp;body=https%3A%2F%2Fopportunitycard-ten-years-on.netlify.app%2F%23welfare">Email David privately</a> · <a data-contact href="https://github.com/daaronr/opportunitycard/issues/new?title=OpportunityCard%20%E2%80%93%20Cinema%20calculation&amp;body=https%3A%2F%2Fopportunitycard-ten-years-on.netlify.app%2F%23welfare">Start a public GitHub thread</a> · <a href="https://github.com/daaronr/opportunitycard/issues">Browse threads</a></p>
+<p class="share-controls" data-page="/#visits"></p>
+</div></details>
+</section>
+<section id="prices">
+<h2>Could I lose by taking the discount?</h2>
+<p>Yes. Suppose you used to pay <span data-figure="old">£6</span>. Now the seller asks <span data-figure="now">£13</span>, or <span data-figure="card">£4</span> with proof of eligibility. Gathering that proof costs you <span data-figure="hassle">£4</span> in time. You take the deal. You've spent the equivalent of <span data-figure="effective">£8</span>, leaving you <span data-figure="userLoss">£2</span> worse off.</p>
+<p>Why raise the regular price? The seller can now keep some price-sensitive customers through the card while charging more to the people who find it hard to claim. In a <a href="/technical/#repricing">worked example with six buyers</a>, the seller makes more money and sells the same number of units. One buyer gains access, another loses it, and total surplus falls.</p>
+<details class="clip"><summary>Listen · Can a willing card user lose? <span>1:02</span></summary><audio controls preload="none" aria-label="Can a willing card user lose?" src="/listen/prices.mp3"></audio><div><a href="/listen/#prices">Transcript</a> · <a href="/listen/prices.mp3" download>Download clip</a></div></details>
+<details><summary>When can we be fairly confident there is a gain?</summary><div>
+<p>Suppose everyone can still buy on the old terms, including quality, fees and availability. Informed customers can ignore the card at no cost. If the seller earns more after costs, and nobody else bears a cost, the combined gain is positive. This is a strong case for quiet sessions with spare capacity and stable prices.</p>
+<p>With public spending, other businesses losing sales, changes in quality, or crowding, we need their effects too. A promise to give a discount off the price posted today leaves tomorrow's price wide open.</p>
+</div></details>
+</section>
+<section id="evidence">
+<h2>Where I'd try it</h2>
+<h3>Swimming pools, classes, and cinemas</h3>
+<p><a href="https://www.better.org.uk/leisure-centre/memberships/concessionary">Better</a> already offers off-peak memberships to people receiving qualifying benefits. I'd look for sessions with spare places and check how many eligible people can get there at those times. Where staffing or another class is needed, the next visit can be expensive.</p>
+<p>In Flanders, <a href="https://helpdesk.uitpas.be/hc/nl/articles/360011578600-De-solidaire-kostendeling-wat-is-dat">UiTPAS</a> is particularly close to the idea. Under its standard split, on a <span data-figure="ticket">€10</span> ticket a qualifying visitor pays <span data-figure="visitor">€2</span>, the municipality contributes <span data-figure="town">€4</span>, and the organizer accepts <span data-figure="organizer">€4</span> less than the list price. Local rules vary. The organizer receives <span data-figure="received">€6</span> for what might have been an empty seat.</p>
+<h3>Broadband</h3>
+<p>A lower bill might keep a family connected, or move an existing subscriber onto a cheaper plan. Both can help. Only the first preserves a connection that would otherwise be lost. A customer switching providers can look like new business to one company while adding no connections overall.</p>
+<p>In Britain, <a href="https://www.gov.uk/government/news/easier-for-sky-customers-to-get-cheaper-internet-thanks-to-dwp-scheme">providers can check benefit eligibility with permission</a>. <a href="https://www.ofcom.org.uk/siteassets/resources/documents/about-ofcom/public-correspondence/2026/letter-to-dcms-on-broadband-affordability-and-social-tariffs.pdf">Ofcom reported in November 2026</a> that awareness and take-up were low. Some people worried about speed or didn't know they qualified. Ofcom also raised the possibility that wider take-up could push up social tariff prices. Low enrollment alone tells us little about the value to users.</p>
+<details class="clip"><summary>Listen · What do existing programs tell us? <span>1:10</span></summary><audio controls preload="none" aria-label="What do existing programs tell us?" src="/listen/cases.mp3"></audio><div><a href="/listen/#cases">Transcript</a> · <a href="/listen/cases.mp3" download>Download clip</a></div></details>
+<details><summary>What studies of broadband and transport suggest</summary><div>
+<p>A <a href="/technical/#data">US broadband study</a> estimates an increase in home internet use among eligible families. The size is uncertain. Its figures also show why counting signups overstates what we know about new access.</p>
+<p>In a <a href="https://hdl.handle.net/1721.1/127617">Boston study</a>, low-income riders offered half fares took about <span data-figure="trail">26.7%</span> more trips than the comparison group. At a flat fare, ridership would have to double to preserve receipts. Passes complicate that calculation. A transit authority may reasonably pay for better access.</p>
+</div></details>
+<details><summary>What about groceries, subscriptions, museums, or electricity?</summary><div>
+<p><strong>Groceries.</strong> I'd be cautious with a blanket discount. Households already buy staples, and the margin on a new sale may be small. Check the whole basket, what came from another shop, and the cost of resale restrictions. The <a href="https://fns-prod.azureedge.us/sites/default/files/ops/HIP-Final.pdf">US Healthy Incentives Pilot</a> subsidized selected foods. A merchant has a different calculation when it pays the bill itself.</p>
+<p><strong>Memberships.</strong> <a href="https://www.aboutamazon.com/news/retail/amazon-prime-access-discounted-membership">Prime Access</a> illustrates commercial use. Look at renewal, spending on related products, and delivery costs across the year. It could raise profits through additional purchases while leaving some members worse off after fees.</p>
+<p><strong>Public and charitable services.</strong> <a href="https://museums4all.org/for-museums/">Museums for All</a> uses an existing benefits card and photo ID. In Brazil, <a href="https://www.gov.br/aneel/pt-br/assuntos/noticias/2022/tarifa-social-cadastramento-automatico-podera-beneficiar-mais-11-3-milhoes-de-familias">automatic enrollment in a regulated electricity tariff</a> tackles missed claims. These are useful comparisons for administration. They tell us less about what a retailer would finance.</p>
+</div></details>
+</section>
+<section id="design">
+<h2>What happens at the counter?</h2>
+<p>I'd keep existing concessions and accept a reusable pass as another way to qualify. A local agency could check a benefit record with permission. A separate income route would cover low earners outside the benefits system. The seller would see a valid concession and its expiry. The person behind you in line should see an ordinary ticket.</p>
+<details class="clip"><summary>Listen · What happens when the check fails? <span>1:03</span></summary><audio controls preload="none" aria-label="What happens when the check fails?" src="/listen/proof.mp3"></audio><div><a href="/listen/#proof">Transcript</a> · <a href="/listen/proof.mp3" download>Download clip</a></div></details>
+<details><summary>Whose income, over what period?</summary><div>
+<p>For a trial, publish a household definition and a threshold adjusted for household size. Accept a recent drop in earnings with provisional approval. Let someone without access to a partner’s records seek individual review. Track how often benefit status and low household income disagree.</p>
+<p>Renew automatically where people agree, warn before expiry, and allow time for correction. Add up the discounts a household actually uses. Losing them all at once can make a small pay rise costly. Stagger renewals or phase down large benefits, checking the extra paperwork this creates.</p>
+</div></details>
+<details><summary>No smartphone, broken scanner, or a mistaken refusal</summary><div>
+<p>Offer paper and in-person options at the same price, with accessible formats and a phone number for review. For a small purchase, honor a failed check provisionally up to a limit, give a reference, and refund any overcharge. Track waiting times, abandonment and appeals, including people who leave without buying. <a href="https://helpdesk.uitpas.be/hc/nl/articles/18108482649106-Heeft-mijn-UiTPAS-met-kansentarief-een-einddatum">UiTPAS renewal and correction rules</a> offer a starting point.</p>
+</div></details>
+<details><summary>Privacy, lending, and resale</summary><div>
+<p>A concession can reveal hardship. Combine several qualifying categories under the same ticket, allow private advance booking, and keep income and benefit records with the verifier. A reusable pass needn't carry a permanent number that lets shops combine purchases. Test what the receipt, account, staff screen, and reimbursement record actually reveal.</p>
+<p>Use short-lived proofs or single-use codes, separate settlement from eligibility, and retain only the records needed for disputes and audit, with a deletion date. Keep them out of advertising, credit, and future pricing. Ask a separate consenting sample about outcomes. An online check at every visit could itself leave a travel history.</p>
+<p>Specify companion and child tickets, replacement after loss, and a modest redemption limit. Compare the value of misuse prevented with the cost and embarrassment of extra ID checks. Pause for data misuse or systematic wrongful refusals and offer a remedy.</p>
+</div></details>
+</section>
+<section id="research">
+<h2 id="advance">A first test with a local operator</h2>
+<p>I'd ask for aggregate bookings by session, prices actually paid, capacity, the costs of one more visit, and how often checks fail. Start where the operator can afford more successful claims. Otherwise agree on who will cover a shortfall before inviting anyone.</p>
+<p>Offer a randomly selected group of eligible households an easier way to prove eligibility. Give everyone the same information, prices and existing options. Compare visits and time spent across everyone invited, including people who never show up. Watch prices and opening hours through renewal.</p>
+<details class="clip"><summary>Listen · How would we find out? <span>1:18</span></summary><audio controls preload="none" aria-label="How would we find out?" src="/listen/trial.mp3"></audio><div><a href="/listen/#trial">Transcript</a> · <a href="/listen/trial.mp3" download>Download clip</a></div></details>
+<p>If the pass saves time or brings people in, try it across several venues and compare it with helping people sign up once at each venue. A separate trial can test a new discount against an ordinary off-peak deal and, where public money is involved, cash on the same budget. <a href="/technical/#empirics">Study designs and stopping criteria</a></p>
+<p><strong>I'd particularly like to hear from</strong> operators with a concession scheme, people who've tried to claim one, and researchers with evidence on prices after a scheme expands. Please keep personal documents and identifying information out of public comments.</p>
+<details class="engage">
+<summary>Suggest a pilot, report a problem, or share evidence</summary><div>
+<p>Select text to annotate with Hypothes.is. Check the group before posting. Public comments are visible to everyone.</p>
+<p><a data-sidebar href="https://hypothes.is/search?q=url%3Ahttps%3A%2F%2Fopportunitycard-ten-years-on.netlify.app%2F">Open Hypothes.is</a> · <a href="https://hypothes.is/search?q=url%3Ahttps%3A%2F%2Fopportunitycard-ten-years-on.netlify.app%2F">Read public notes</a></p>
+<p><a data-contact href="mailto:daaronr@gmail.com?subject=OpportunityCard%20%E2%80%93%20Pilot%20or%20first-hand%20experience&amp;body=https%3A%2F%2Fopportunitycard-ten-years-on.netlify.app%2F%23advance">Email David privately</a> · <a data-contact href="https://github.com/daaronr/opportunitycard/issues/new?title=OpportunityCard%20%E2%80%93%20Pilot%20or%20first-hand%20experience&amp;body=https%3A%2F%2Fopportunitycard-ten-years-on.netlify.app%2F%23advance">Start a public GitHub thread</a> · <a href="https://github.com/daaronr/opportunitycard/issues">Browse threads</a></p>
+<p class="share-controls" data-page="/#advance"></p>
+</div></details>
+<p class="small">The idea goes back to my <a href="https://repository.essex.ac.uk/15616/">2015 discussion paper</a> and <a href="https://theconversation.com/should-we-help-companies-tailor-prices-to-your-wage-packet-47719">article in The Conversation</a>. See the <a href="/model/">interactive pricing models</a> and <a href="/technical/#literature">recent research</a>.</p>
+</section>
+<script src="/visits.js"></script>
+<script src="/calculator.js"></script>
+<footer class="refs"><p><a href="/">OpportunityCard</a> · <a href="/listen/">Audio and transcript</a> · <a href="/technical/">Technical appendix</a> · <a href="/model/">Model explorer</a></p>
+<p><a href="https://daaronr.github.io/opportunitycard/">Papers and discussion</a> · <a href="https://github.com/daaronr/opportunitycard/tree/main/research-note">Source</a> · <a href="https://projects.davidreinstein.org/">Other projects</a></p>
+<p>David Reinstein · December 2026 working draft with AI assistance. Suggestions welcome via Hypothes.is or <a href="mailto:daaronr@gmail.com?subject=OpportunityCard">email</a>.</p></footer>
 </main>
-<script src="https://hypothes.is/embed.js" async></script>
+<script src="/audio.js"></script>
+<script async src="https://hypothes.is/embed.js"></script>
+<script src="/engage.js"></script>
 </body>
 </html>

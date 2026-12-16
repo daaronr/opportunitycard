@@ -1,4 +1,4 @@
-# The OpportunityCard, ten years on
+# OpportunityCard | Who gains from an income discount?
 
 > A reassessment and research agenda for voluntary, income-verified discounts and third-degree price discrimination.
 
@@ -6,7 +6,9 @@ By David Reinstein (https://www.davidreinstein.org/). More projects: https://pro
 
 ## Pages
 
-- [The OpportunityCard, ten years on](https://opportunitycard-ten-years-on.netlify.app/)
+- [Listen and read the discussion](https://opportunitycard-ten-years-on.netlify.app/listen/). AI-generated episode with clips, transcript, and links to the analysis.
+
+- [OpportunityCard | Who gains from an income discount?](https://opportunitycard-ten-years-on.netlify.app/)
 - [OpportunityCard technical appendix](https://opportunitycard-ten-years-on.netlify.app/technical/): Technical appendix on income-verified discounts: model, literature, empirical designs, and open questions.
 
 - [Interactive model explorer](https://opportunitycard-ten-years-on.netlify.app/model/): Two explicit illustrative monopoly models with income-label accuracy, quality, prices, consumer surplus, profit, welfare weights and sensitivity.
